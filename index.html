@@ -593,6 +593,7 @@
       <button id="feedbackOpenBtn" class="hero-feedback-btn" type="button" aria-haspopup="dialog" aria-controls="feedbackModal">문의·제보</button>
     </div>
     <p class="lede">지금 막히지 않은 <strong>초대코드</strong>만 모아 보여 줘요.</p>
+    <p class="hint" id="visitCount" hidden></p>
   </header>
 
   <nav class="big-tabs" role="tablist" id="bigTabs" aria-label="화면 전환">
@@ -2833,6 +2834,21 @@
   wireHubControls(); // 큰 탭·필터 칩·안내 소탭·폰 필터·큰 받기 버튼 연결
   wireFeedbackControls(); // 문의·제보 헤더 버튼·모달 연결
   getToken(); // 토큰이 없으면 지금 만들어 저장
+  (function () {
+    var vc = document.getElementById('visitCount');
+    if (!vc) return;
+    var done = function (res) {
+      if (res && res.ok && typeof res.visitCount === 'number') {
+        vc.textContent = '전체 방문자 ' + res.visitCount.toLocaleString('ko-KR') + '명';
+        vc.hidden = false;
+      }
+    };
+    if (hasAppsScriptRun()) {
+      google.script.run.withSuccessHandler(done).withFailureHandler(function () {}).countVisit();
+    } else {
+      apiFetch('countVisit', []).then(done).catch(function () {});
+    }
+  })();
   loadServices(); // 서비스목록 정본을 먼저 받아 드롭다운·필터를 채움
   loadList(true);
 })();

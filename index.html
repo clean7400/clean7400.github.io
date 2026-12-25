@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 초대코드 허브</title>
+<!-- ▼ SEO(정적 배포용) — GitHub Pages 사용자 사이트 주소(https://clean7400.github.io/) 기준입니다. 프로젝트 저장소(/저장소명/)로 올리면 주소를 그 하위 경로에 맞춰 주세요 -->
+<meta name="description" content="Pickle, Muse, Keyring, vooy, Cue by Manus, Manus, NAVER Bird, Hark, Aside, Claude Duet 초대코드를 한곳에서. 방문자가 직접 코드를 받고·등록하고, 「됐어요」 작동 확인이 남은 코드만 앞에 보여 드려요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://clean7400.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 초대코드 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 초대코드 허브 | 실시간 AI 초대코드 · 작동 확인된 코드만 먼저">
+<meta property="og:description" content="Pickle, Muse, Keyring, vooy, Cue by Manus, Manus, NAVER Bird, Hark, Aside, Claude Duet 초대코드를 한곳에서. 방문자가 직접 코드를 받고·등록하고, 「됐어요」 작동 확인이 남은 코드만 앞에 보여 드려요.">
+<meta property="og:url" content="https://clean7400.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 초대코드 허브 | 실시간 AI 초대코드">
+<meta name="twitter:description" content="Pickle, Muse, Keyring, vooy, Cue by Manus 등 AI 서비스 초대코드를 한곳에서 받고 등록해요.">
+<!-- ▲ SEO 끝 -->
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #667085;
+    --line: #e4e8f0;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --ok-bg: #e7f7ed;
+    --ok-ink: #0d7a3e;
+    --warn-bg: #fff3dd;
+    --warn-ink: #8f5508;
+    --danger: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 14px 12px 44px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 16px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, .22);
+  }
+  .hero-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
+  .lede { margin: 8px 0 10px; font-size: 13.5px; opacity: .94; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+  .chips li {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .hero-note {
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .3);
+    font-size: 12.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+  }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h2 { margin: 0; font-size: 16px; letter-spacing: -.01em; }
+  .hint { margin: 6px 0 12px; font-size: 12.5px; color: var(--muted); }
+
+  .guide {
+    background: #fff;
+    border: 1px solid #cfe0ff;
+    border-radius: 18px;
+    padding: 14px 14px 13px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+  }
+  .guide h2 { font-size: 15.5px; }
+  .guide-steps {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .guide-steps li { margin: 3px 0; padding-left: 2px; overflow-wrap: anywhere; }
+  .guide-steps li::marker { font-weight: 800; color: var(--accent); }
+  .guide-benefit {
+    margin: 10px 0 0;
+    padding: 9px 10px;
+    border-radius: 11px;
+    background: #f5f8ff;
+    border: 1px solid #dbe6ff;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #334155;
+    overflow-wrap: anywhere;
+  }
+
+  .list { display: block; }
+  .list.loading { opacity: .55; }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 13px 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .svc { margin: 0; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; min-width: 0; }
+  .badge {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+  .meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 10px;
+    margin: 10px 0 12px;
+    font-size: 13px;
+  }
+  .meta dt { margin: 0; color: var(--muted); }
+  .meta dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .actions .btn { flex: 1 1 120px; }
+
+  .btn {
+    font: inherit;
+    font-weight: 800;
+    border-radius: 11px;
+    border: 0;
+    padding: 11px 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:active { background: var(--accent-dark); }
+  .btn.secondary { background: #e8efff; color: var(--accent-dark); }
+  .btn.danger-outline { background: #fff; border: 1px solid #f0c2bd; color: var(--danger); }
+  .btn.ghost { background: #eef1f6; color: #374151; }
+  .btn.small { padding: 9px 12px; font-size: 14px; }
+  .btn.block { width: 100%; margin-top: 14px; }
+
+  .code-box {
+    margin-top: 10px;
+    border: 1px dashed #b9cdff;
+    background: #f5f8ff;
+    border-radius: 12px;
+    padding: 9px;
+  }
+  .code-line { display: flex; align-items: center; gap: 7px; }
+  .code-value {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    font: 700 16px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 10px;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .code-note { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); }
+  .report-hint { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); }
+  .manual-copy { margin-top: 7px; }
+  .manual-copy .code-note { flex: 1; margin: 0; }
+
+  /* 남은 코드가 없을 때도 복사하는 자리를 그대로 유지하는 빈 자리 */
+  .code-box-empty {
+    border-color: #d7dce6;
+    background: #f8fafc;
+  }
+  .code-empty {
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 4px;
+    overflow-wrap: anywhere;
+  }
+  .code-box-empty .code-note { text-align: center; }
+  .card-empty .code-box { margin-top: 0; }
+  .card-empty .actions { margin-top: 10px; }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    padding: 18px 8px 8px;
+  }
+
+  label { display: block; font-size: 13px; font-weight: 800; margin: 12px 0 5px; }
+  input[type="text"] {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    padding: 11px 12px;
+    border: 1px solid #cfd6e3;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[type="text"]:focus {
+    outline: 2px solid rgba(37, 99, 235, .32);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  input.invalid { border-color: #dc2626; background: #fff8f8; }
+  select {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #cfd6e3;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--ink);
+    -webkit-appearance: menulist;
+    appearance: auto;
+  }
+  select:focus {
+    outline: 2px solid rgba(37, 99, 235, .32);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  select.invalid { border-color: #dc2626; background: #fff8f8; }
+  .filter-row { margin: 0 0 12px; }
+  .filter-row label { margin-top: 0; }
+  .filter-count { margin: 5px 1px 0; font-size: 12px; color: var(--muted); }
+  .field-help { margin: 5px 1px 0; font-size: 12px; color: var(--muted); }
+  .field-err { margin: 5px 1px 0; font-size: 12.5px; font-weight: 700; color: var(--danger); }
+
+  details.replace {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  details.replace summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #374151;
+    padding: 4px 0;
+  }
+  details.replace[open] summary { margin-bottom: 4px; }
+
+  .foot { color: var(--muted); font-size: 12px; padding: 0 4px; }
+  .foot p { margin: 4px 0; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    background: #172033;
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    z-index: 50;
+    text-align: center;
+  }
+  .toast.success { background: #0d7a3e; }
+  .toast.error { background: #b3261e; }
+  .toast.info { background: #1d4ed8; }
+
+  /* ---------- 1순위 UI 개편(링클 벤치마킹): 큰 탭·서비스 카드·통계 4칸·안내 소탭 ---------- */
+  .big-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+  .big-tab {
+    font: inherit; font-size: 16.5px; font-weight: 800; padding: 14px 10px;
+    border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--muted);
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .big-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, .22); }
+
+  h3.sub-head { margin: 16px 0 0; font-size: 15px; letter-spacing: -.01em; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .stat { background: #f5f8ff; border: 1px solid #dbe6ff; border-radius: 13px; padding: 10px 5px; text-align: center; }
+  .stat-num { display: block; font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+  .stat-label { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; color: #475569; word-break: keep-all; }
+
+  .chip-row, .phone-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .filter-chip, .phone-chip {
+    font: inherit; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 999px;
+    border: 1px solid #cfd6e3; background: #fff; color: #374151; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .filter-chip.active, .phone-chip.active { background: #e8efff; border-color: var(--accent); color: var(--accent-dark); }
+  .chip-count { font-variant-numeric: tabular-nums; }
+
+  .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .svc-card {
+    display: flex; flex-direction: column; gap: 5px;
+    min-height: 72px; padding: 8px 8px 7px; border-radius: 14px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .svc-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37, 99, 235, .18); background: #f5f8ff; }
+  .svc-card.soldout { opacity: .55; background: #f8fafc; }
+  .svc-card-main {
+    font: inherit; text-align: left; flex: 1; display: flex; flex-direction: column; gap: 6px; justify-content: space-between;
+    width: 100%; padding: 3px 3px 0; border: 0; background: transparent; color: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .svc-card-name { font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+  .svc-card-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .svc-card-guide {
+    font: inherit; font-size: 11.5px; font-weight: 800; width: 100%; padding: 5px 6px; border-radius: 9px;
+    border: 1px solid #cfd6e3; background: #f8fafc; color: var(--accent-dark); cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .svc-card.soldout .svc-card-guide { background: #fff; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .pill-count { background: var(--ok-bg); color: var(--ok-ink); }
+  .pill-soldout { background: #eceef3; color: #6b7280; }
+  .pill-caption { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .grid-empty { grid-column: 1 / -1; margin: 2px 0; }
+
+  .big-claim {
+    border: 1px solid #cfe0ff; background: linear-gradient(135deg, #f5f8ff 0%, #eaf1ff 100%);
+    border-radius: 16px; padding: 13px 13px 12px; margin: 0 0 12px;
+  }
+  .big-claim-svc { margin: 0; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+  .big-claim-count { margin: 4px 0 10px; font-size: 13px; color: #334155; overflow-wrap: anywhere; }
+  .big-claim-btn { width: 100%; min-height: 54px; font-size: 17px; border-radius: 14px; }
+  .big-claim-btn.is-off { opacity: .55; cursor: not-allowed; }
+  .big-claim-guide { width: 100%; margin-top: 8px; }
+
+  .rank-list { display: grid; gap: 6px; }
+  .rank-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+  .rank-num { flex: 0 0 auto; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: #e8efff; color: var(--accent-dark); font-size: 12px; font-weight: 800; }
+  .rank-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+
+  .sub-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 10px; }
+  .sub-tab {
+    font: inherit; font-size: 13.5px; font-weight: 800; padding: 10px 6px; border-radius: 11px;
+    border: 1px solid var(--line); background: #f8fafc; color: #475569; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .sub-tab.active { background: #e8efff; border-color: var(--accent); color: var(--accent-dark); }
+
+  .compare-list { display: grid; gap: 8px; margin-top: 10px; }
+  .compare-row { border: 1px solid var(--line); border-radius: 13px; padding: 10px 11px; background: #fff; }
+  .compare-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .compare-name { font-size: 14.5px; font-weight: 800; overflow-wrap: anywhere; }
+  .compare-line { margin: 6px 0 4px; font-size: 12.5px; color: #334155; line-height: 1.5; overflow-wrap: anywhere; }
+  .compare-meta { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+  .compare-guide-btn { margin-top: 8px; }
+
+  /* ---------- 서비스별 가입 가이드 화면 (#panelGuide · SPA 내부 전환) ---------- */
+  .guide-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+  .breadcrumb { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); min-width: 0; }
+  .crumb-link { font: inherit; font-weight: 800; color: var(--accent-dark); text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .crumb-sep { color: #94a3b8; }
+  .crumb-here { font-weight: 700; color: #475569; }
+  .crumb-svc { font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+  .guide-hero { background: #fff; border: 1px solid #cfe0ff; border-radius: 18px; padding: 16px 15px 15px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(16, 24, 40, .04); }
+  .guide-page-title { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .guide-page-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .guide-page-intro { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #334155; overflow-wrap: anywhere; }
+  .guide-disclosure { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+  .guide-cta { width: 100%; min-height: 52px; font-size: 16.5px; border-radius: 14px; margin-top: 14px; }
+  .ad-slot-reserved { margin-top: 14px; min-height: 96px; border-radius: 14px; }
+  .guide-toc-title { margin: 0 0 8px; font-size: 13.5px; color: #475569; }
+  .toc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc-chip {
+    font: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px;
+    border: 1px solid #cfd6e3; background: #fff; color: #374151; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .guide-section { scroll-margin-top: 12px; }
+  .guide-h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -.01em; }
+  .guide-p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #334155; overflow-wrap: anywhere; }
+  .guide-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+  .guide-list { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; }
+  .guide-list li { margin: 3px 0; overflow-wrap: anywhere; }
+  .guide-faq-item { border-top: 1px solid var(--line); padding: 10px 0 2px; }
+  .guide-faq-item:first-of-type { border-top: 0; padding-top: 0; }
+  .how-steps { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; }
+  .how-steps li { margin: 4px 0; }
+  .faq-item { border-top: 1px solid var(--line); padding: 10px 0 2px; }
+  .faq-item:first-child { border-top: 0; padding-top: 0; }
+  .faq-q { margin: 0; font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+  .faq-a { margin: 5px 0 0; font-size: 13px; color: #334155; line-height: 1.55; overflow-wrap: anywhere; }
+  .mine-head { border: 1px solid #cfe0ff; background: linear-gradient(135deg, #f5f8ff 0%, #eaf1ff 100%); }
+  .mine-title { font-size: 22px; letter-spacing: -.01em; }
+  .next-step-note { margin: 10px 0 0; padding: 9px 10px; border-radius: 11px; background: #fff; border: 1px dashed #c3cfdb; font-size: 12.5px; color: #475569; line-height: 1.5; overflow-wrap: anywhere; }
+
+  /* ---------- 12차 입구 정리: 「사용법」 접기 영역(긴 안내·부가 설명은 기본 접힘) ---------- */
+  details.usage-accordion {
+    margin: 0 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    padding: 0 14px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+  }
+  details.usage-accordion > summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 800;
+    color: #374151;
+    padding: 14px 2px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  details.usage-accordion > summary::-webkit-details-marker { display: none; }
+  details.usage-accordion > summary::after { content: '펼치기 ▾'; font-size: 12px; font-weight: 700; color: var(--muted); }
+  details.usage-accordion[open] > summary::after { content: '접기 ▴'; }
+  details.usage-accordion[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .usage-body .panel { margin-bottom: 12px; box-shadow: none; }
+  .usage-body .hero-note { margin: 0 0 10px; background: #f5f8ff; border: 1px solid #dbe6ff; color: #475569; }
+  .usage-chips { margin: 0 0 4px; }
+  .usage-chips li { background: #eef3ff; color: #334155; }
+
+  /* ---------- 13차 차별화 1번: 「됐어요」 1탭 작동 확인 · 카드의 작동 확인 건수·마지막 확인 시각 ---------- */
+  .verify-row { margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cfe0ff; }
+  .verify-hint { margin: 0 0 7px; font-size: 12px; color: #475569; line-height: 1.45; }
+  .btn.ok-outline { background: #ecfdf3; border: 1px solid #a7e3bf; color: #0b6b36; }
+  .verify-done { margin: 0; font-size: 12.5px; font-weight: 800; color: #0b6b36; }
+  .svc-card-success { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+  .svc-card-success.has { color: #0b6b36; }
+
+  /* ---------- 문의·제보 창구 (헤더 버튼 → 인앱 모달 · 개인 메일 주소 노출 없음) ---------- */
+  .hero-feedback-btn {
+    margin-left: auto;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .hero-feedback-btn:active { background: rgba(255, 255, 255, .28); }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, .5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    overflow-y: auto;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px 15px 15px;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, .3);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .modal-head h2 { margin: 0; font-size: 18px; }
+  .modal-card label { margin-top: 12px; }
+  textarea#fbBody, textarea#fbReply {
+    width: 100%;
+    min-height: 118px;
+    resize: vertical;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 11px 12px;
+    border: 1px solid #cfd6e3;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea#fbReply { min-height: 86px; }
+  textarea#fbBody:focus, textarea#fbReply:focus {
+    outline: 2px solid rgba(37, 99, 235, .32);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  textarea#fbBody.invalid, textarea#fbReply.invalid { border-color: #dc2626; background: #fff8f8; }
+
+  /* 문의·제보 10차: AI 안내·탭·조회키 1회 표시·내 문의 확인 결과 */
+  .fb-note {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f5f8ff;
+    border: 1px solid #dbe6ff;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    overflow-wrap: anywhere;
+  }
+  .fb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0 2px; }
+  .fb-tab {
+    font: inherit; font-size: 13.5px; font-weight: 800; padding: 10px 6px; border-radius: 11px;
+    border: 1px solid var(--line); background: #f8fafc; color: #475569; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .fb-tab.active { background: #e8efff; border-color: var(--accent); color: var(--accent-dark); }
+  .lookup-key-box {
+    display: flex; align-items: center; gap: 7px; margin-top: 8px;
+    border: 1px dashed #b9cdff; background: #f5f8ff; border-radius: 12px; padding: 9px;
+  }
+  .lookup-key-value {
+    flex: 1; min-width: 0; overflow-wrap: anywhere; word-break: break-all;
+    font: 700 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    user-select: all; -webkit-user-select: all;
+  }
+  .fb-result { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #fbfcff; }
+  .fb-result-title { margin: 0 0 6px; font-size: 14px; }
+  .fb-result-dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0 0 8px; font-size: 12.5px; }
+  .fb-result-dl dt { color: var(--muted); }
+  .fb-result-dl dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .fb-label { margin: 8px 0 2px; font-size: 12px; font-weight: 800; color: #475569; }
+  .fb-label-note { font-weight: 600; color: var(--muted); }
+  .fb-text { margin: 0; font-size: 13px; line-height: 1.55; color: #1f2937; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fb-answer { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 9px; }
+  .fb-done-title { margin: 12px 0 0; font-size: 17px; }
+  .svc-request-note { margin: 8px 1px 0; }
+
+  @media (min-width: 600px) {
+    .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .modal-backdrop { align-items: center; }
+  }
+  @media (min-width: 720px) {
+    .wrap { max-width: 920px; }
+    .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <h1>AI 초대코드 허브</h1>
+      <button id="feedbackOpenBtn" class="hero-feedback-btn" type="button" aria-haspopup="dialog" aria-controls="feedbackModal">문의·제보</button>
+    </div>
+    <p class="lede">지금 막히지 않은 <strong>초대코드</strong>만 모아 보여 줘요.</p>
+  </header>
+
+  <nav class="big-tabs" role="tablist" id="bigTabs" aria-label="화면 전환">
+    <button id="tabReceive" class="big-tab active" type="button" role="tab" aria-selected="true" aria-controls="panelReceive">코드 받기</button>
+    <button id="tabMine" class="big-tab" type="button" role="tab" aria-selected="false" aria-controls="panelMine">내 초대장</button>
+  </nav>
+
+  <div id="panelReceive" class="tab-panel" role="tabpanel" aria-labelledby="tabReceive">
+
+  <section class="panel" aria-labelledby="pick-title">
+    <h2 id="pick-title">서비스 고르기</h2>
+    <p class="hint">서비스 카드를 누르면 바로 코드와 복사 버튼이 나타나요. 작동 확인된 코드만 앞에 보여 드리고, 안 되는 코드는 신고 2회로 숨겨요.</p>
+    <div class="chip-row" role="group" aria-label="서비스 필터 칩">
+      <button id="chipAll" class="filter-chip active" type="button" aria-pressed="true">전체 <span class="chip-count" id="chipAllCount">0</span></button>
+      <button id="chipAvail" class="filter-chip" type="button" aria-pressed="false">바로 받기 가능 <span class="chip-count" id="chipAvailCount">0</span></button>
+    </div>
+    <div id="svcGrid" class="svc-grid" aria-live="polite"></div>
+    <p class="field-help svc-request-note" id="svcRequestNote">목록에 없는 AI 서비스 추가는 상단 '문의·제보'로 요청해 주세요.</p>
+  </section>
+
+  <section class="panel" id="codePanel" aria-labelledby="list-title" hidden>
+    <div class="section-head">
+      <h2 id="list-title">받은 코드</h2>
+      <button id="refreshBtn" class="btn ghost small" type="button">새로고침</button>
+    </div>
+    <p class="hint">마지막 받기 시각은 <strong>코드 받기</strong>에 실제로 성공했을 때만 바뀌어요. 복사한 코드가 잘 되면 <strong>됐어요</strong>를 한 번 눌러 주세요. 서비스 목록은 등록 폼과 같은 기준을 써요.</p>
+    <div class="big-claim" id="bigClaim">
+      <p class="big-claim-svc" id="bigClaimSvc">서비스를 먼저 골라 주세요</p>
+      <p class="big-claim-count" id="bigClaimCount">위의 서비스 카드나 서비스별 보기에서 고르면 바로 받을 수 있어요.</p>
+      <button id="bigClaimBtn" class="btn primary big-claim-btn is-off" type="button" disabled title="서비스를 먼저 골라 주세요">코드 받기</button>
+      <button id="bigClaimGuideBtn" class="btn ghost small big-claim-guide" type="button" hidden>가입 가이드 보기</button>
+    </div>
+    <div class="filter-row">
+      <label for="svcFilter">서비스별 보기</label>
+      <select id="svcFilter" name="svcFilter" aria-describedby="filterCount">
+        <option value="">전체 서비스</option>
+      </select>
+      <p class="filter-count" id="filterCount" hidden></p>
+    </div>
+    <div id="list" class="list" aria-live="polite"></div>
+    <div id="listEmpty" class="card card-empty" hidden>
+      <div class="code-box code-box-empty" data-slot="code-empty">
+        <p class="code-empty">지금은 코드가 없어요</p>
+        <p class="code-note">코드가 생기면 이 자리에 코드와 복사 버튼이 나타나요.</p>
+      </div>
+      <div class="actions">
+        <button id="emptyReportBtn" class="btn danger-outline small" type="button" disabled title="코드를 복사한 뒤 신고할 수 있어요">안 됨 신고</button>
+      </div>
+    </div>
+  </section>
+
+  <details class="usage-accordion" id="usageDetails">
+    <summary id="usageSummary">사용법</summary>
+    <div class="usage-body">
+
+  <section class="panel guide" id="beginnerGuide" aria-labelledby="guide-title">
+    <h2 id="guide-title">처음 이용하시나요?</h2>
+    <ol class="guide-steps">
+      <li>서비스를 선택하고 사용 가능한 코드를 확인하세요.</li>
+      <li>코드를 복사해 해당 서비스에서 사용해 보세요. 잘 되면 ‘됐어요’를 한 번 눌러 주세요.</li>
+      <li>작동하지 않으면 ‘안 됨 신고’를 눌러 주세요.</li>
+    </ol>
+    <p class="guide-benefit">코드를 공유하면 다른 이용자가 쓸 수 있는 코드를 찾는 데 도움이 되고, 목록을 함께 최신 상태로 유지할 수 있습니다. 공유 전 해당 서비스의 이용 규칙을 확인하고, 개인정보는 입력하지 마세요.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="stats-title">
+    <div class="section-head">
+      <h2 id="stats-title">지금 현황</h2>
+    </div>
+    <p class="hint">지금 조회된 목록 기준 숫자예요. 누적 배정·최근 24시간 집계는 서버 확장 후 표시할 예정이에요.</p>
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat"><span class="stat-num" id="statAvailable">–</span><span class="stat-label">지금 받기 가능</span></div>
+      <div class="stat"><span class="stat-num" id="statCheck">–</span><span class="stat-label">확인 필요</span></div>
+      <div class="stat"><span class="stat-num" id="statTotal">–</span><span class="stat-label">등록된 코드</span></div>
+      <div class="stat"><span class="stat-num" id="statServices">–</span><span class="stat-label">서비스 수</span></div>
+    </div>
+    <h3 class="sub-head" id="rank-title">지금 코드 많은 AI</h3>
+    <p class="hint">아직 실사용 집계가 없어서, 지금 열려 있는 코드가 많은 순서로 보여 드려요.</p>
+    <div class="rank-list" id="rankList" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="guide-tabs-title">
+    <h2 id="guide-tabs-title">한눈에 보기</h2>
+    <div class="sub-tabs" role="tablist" aria-label="안내 보기">
+      <button id="subTabCompare" class="sub-tab active" type="button" role="tab" aria-selected="true" aria-controls="comparePanel">한눈 비교</button>
+      <button id="subTabHow" class="sub-tab" type="button" role="tab" aria-selected="false" aria-controls="howPanel">사용법</button>
+      <button id="subTabFaq" class="sub-tab" type="button" role="tab" aria-selected="false" aria-controls="faqPanel">자주 묻는 질문</button>
+    </div>
+
+    <div id="comparePanel" role="tabpanel" aria-labelledby="subTabCompare">
+      <div class="phone-row" role="group" aria-label="폰 종류 선택">
+        <button id="phoneIphone" class="phone-chip" type="button" aria-pressed="false">아이폰</button>
+        <button id="phoneAndroid" class="phone-chip" type="button" aria-pressed="false">안드로이드</button>
+        <button id="phoneAll" class="phone-chip active" type="button" aria-pressed="true">둘 다</button>
+      </div>
+      <p class="field-help" id="phoneNote">폰 종류와 관계없이 모든 서비스를 보여 드려요. 공식 지원 기기 정보는 아직 확인 전이라 각 서비스에 ‘지원 기기 미확인 · 모두 표시’로 적었어요.</p>
+      <div id="compareList" class="compare-list" aria-live="polite"></div>
+    </div>
+
+    <div id="howPanel" role="tabpanel" aria-labelledby="subTabHow" hidden>
+      <ol class="how-steps">
+        <li>서비스 카드를 누르면 바로 코드와 복사 버튼이 나타나요.</li>
+        <li>받은 코드를 복사해 해당 서비스의 가입 화면에 붙여 넣어요.</li>
+        <li>코드가 잘 되면 <strong>됐어요</strong>를 한 번, 안 되면 복사하고 5초 뒤 <strong>안 됨 신고</strong>를 눌러 주세요.</li>
+      </ol>
+      <p class="field-help">초대코드 1개를 몇 명까지 쓸 수 있는지는 서비스마다 달라요. 공식 안내를 확인해 주세요.</p>
+    </div>
+
+    <div id="faqPanel" role="tabpanel" aria-labelledby="subTabFaq" hidden>
+      <div class="faq-item">
+        <h3 class="faq-q">코드가 없을 때는 어떻게 하나요?</h3>
+        <p class="faq-a">서비스 카드에 ‘품절’이 붙었거나 큰 카드에 ‘지금은 코드가 없어요’가 보이면 지금 남은 코드가 없다는 뜻이에요. 새로고침으로 다시 확인하고, 쓰지 않는 코드가 있으면 ‘내 초대장’ 탭에서 올려 주세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">복사한 뒤 왜 5초를 기다려야 하나요?</h3>
+        <p class="faq-a">실수로 바로 신고하는 일을 줄이려고 복사한 때부터 5초가 지나야 ‘안 됨 신고’ 버튼이 열려요. 다시 복사하면 5초가 새로 시작돼요. 코드가 실제로 잘 됐다면 복사 직후 ‘됐어요’를 한 번 눌러 주세요. 카드의 작동 확인 건수와 마지막 확인 시각이 갱신되고, 개인정보는 저장하지 않고 브라우저 토큰당 1회만 집계해요. 성공률은 따로 쓰지 않고 건수와 마지막 확인 시각만 보여 드려요.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">개인정보를 입력해도 되나요?</h3>
+        <p class="faq-a">아니요. 이 화면에는 개인정보·결제 정보·개인 추천 링크를 넣지 말아 주세요. 문의·제보에도 이름·메일 주소·전화번호 같은 개인정보는 적지 마세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">같은 코드를 여러 사람이 쓸 수 있나요?</h3>
+        <p class="faq-a">서비스마다 달라요. 코드당 인원과 만료는 공식 확인 전이라 ‘한눈 비교’에는 확인된 내용만 적었어요.</p>
+      </div>
+    </div>
+  </section>
+
+    <p class="hero-note" id="aiDevNotice">이 허브는 AI로 개발되어 아직 부족한 점이 있을 수 있어요. 오류나 불편한 점을 제보해 주시면 빠른 시간 안에 보완하겠습니다.</p>
+    <ul class="chips usage-chips">
+      <li>열려 있는 초대코드만 표시</li>
+      <li>개인정보 0건</li>
+      <li>토큰당 1회 신고 방지</li>
+    </ul>
+    </div>
+  </details>
+
+  </div>
+
+  <div id="panelMine" class="tab-panel" role="tabpanel" aria-labelledby="tabMine" hidden>
+    <section class="panel mine-head" aria-labelledby="mine-title">
+      <h2 id="mine-title" class="mine-title">+ 초대장 올리기</h2>
+      <p class="hint">안 쓰는 초대코드가 있으면 아래에 올려 다른 사람도 쓸 수 있게 해 주세요. 서비스 가입 화면에서 확인한 초대코드만 입력해 주세요.</p>
+      <p class="next-step-note" id="mineNextNote">내 코드 현황(1/3명)·관리 기능은 다음 단계에서 추가 예정이에요.</p>
+    </section>
+
+  <section class="panel" aria-labelledby="reg-title">
+    <h2 id="reg-title">새 초대코드 등록</h2>
+    <form id="regForm" novalidate>
+      <label for="svc">서비스 선택</label>
+      <select id="svc" name="svc" aria-describedby="svcHelp svcErr">
+        <option value="">서비스 목록에서 선택…</option>
+      </select>
+      <p class="field-help" id="svcHelp">등록·검색이 같은 서비스 목록(<strong>서비스목록</strong> 시트)을 써요. 목록에 없는 AI 서비스 추가는 상단 '문의·제보'로 요청해 주세요.</p>
+      <p class="field-err" id="svcErr" role="alert" hidden></p>
+
+      <label for="code">초대코드</label>
+      <input id="code" name="code" type="text" inputmode="text" autocomplete="off" maxlength="80" placeholder="서비스를 먼저 선택하세요" aria-describedby="codeHelp codeErr">
+      <p class="field-help" id="codeHelp">서비스를 선택하면 입력 예시가 바뀌어요. 링크(https://…)는 넣을 수 없고 초대코드만 입력해요. 영문·숫자·하이픈(-)·밑줄(_) · 공백/하이픈/대소문자 무시 중복 차단</p>
+      <p class="field-err" id="codeErr" role="alert" hidden></p>
+
+      <p class="field-err" id="regErr" role="alert" hidden></p>
+      <button id="regBtn" class="btn primary block" type="submit">등록하기</button>
+    </form>
+
+    <details class="replace">
+      <summary>교체 코드 등록 (숨김·만료 코드 대체)</summary>
+      <p class="field-help">기존 숨김 행을 되살리지 않고, 새 코드를 새 행으로 추가해요.</p>
+      <form id="repForm" novalidate>
+        <label for="oldId">기존 코드 ID</label>
+        <input id="oldId" type="text" autocomplete="off" maxlength="40" placeholder="예: ID-XXXXXXXX">
+        <label for="repSvc">서비스 선택</label>
+        <select id="repSvc" aria-describedby="repSvcHelp">
+          <option value="">서비스 목록에서 선택…</option>
+        </select>
+        <p class="field-help" id="repSvcHelp">등록 폼과 같은 서비스 목록을 써요.</p>
+        <label for="repCode">새 초대코드</label>
+        <input id="repCode" type="text" autocomplete="off" maxlength="80" placeholder="서비스를 먼저 선택하세요" aria-describedby="repCodeHelp">
+        <p class="field-help" id="repCodeHelp">서비스를 선택하면 입력 예시가 바뀌어요. 링크는 넣지 말고 코드만 입력해 주세요. 영문·숫자·하이픈(-)·밑줄(_)만 입력할 수 있어요.</p>
+        <p class="field-err" id="repErr" role="alert" hidden></p>
+        <button id="repBtn" class="btn secondary block" type="submit">교체 등록하기</button>
+      </form>
+    </details>
+  </section>
+
+  </div>
+
+  <div id="panelGuide" class="tab-panel guide-page" role="tabpanel" aria-labelledby="guidePageTitle" hidden>
+    <div class="guide-topbar">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <button id="guideCrumbHub" class="crumb-link" type="button">허브</button>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span class="crumb-here">가입 가이드</span>
+        <span class="crumb-sep" aria-hidden="true">›</span>
+        <span class="crumb-svc" id="guideCrumbSvc">서비스</span>
+      </nav>
+      <button id="guideBackBtn" class="btn ghost small" type="button">← 목록으로</button>
+    </div>
+
+    <section class="guide-hero" aria-labelledby="guidePageTitle">
+      <h2 id="guidePageTitle" class="guide-page-title">서비스 초대코드, 들어가는 방법</h2>
+      <p id="guidePageSub" class="guide-page-sub">서비스 · 초대코드로 가입하는 방법 안내</p>
+      <p id="guidePageIntro" class="guide-page-intro">서비스 소개를 불러오는 중이에요.</p>
+      <p id="guideDisclosure1" class="guide-disclosure">운영자가 올린 초대코드로 가입이 이어지면 운영자도 서비스 혜택을 받을 수 있습니다.</p>
+      <p id="guideDisclosure2" class="guide-disclosure">마지막 수정 2026년 12월 24일 · 서비스 정책이 바뀌면 갱신해요.</p>
+      <button id="guideCtaBtn" class="btn primary guide-cta" type="button">지금 코드 받기 →</button>
+      <!-- 향후 HTTPS 전환 후 와플 파트너 광고 자리: 지금은 hidden · 실제 광고 스크립트 없음
+           Apps Script는 iframe 구조라 실제 광고·SEO가 어려워, 추후 무료 HTTPS 정적 사이트로 옮겨
+           별도 /guide/{slug} URL로 분리한 뒤 이 자리에 넣는 것을 권장 -->
+      <div id="guideAdSlot" class="ad-slot-reserved" hidden></div>
+    </section>
+
+    <section class="panel guide-toc" aria-labelledby="guideTocTitle">
+      <h3 id="guideTocTitle" class="guide-toc-title">이 페이지 목차</h3>
+      <div class="toc-chips" role="group" aria-label="이 페이지 목차">
+        <button id="tocChipWhat" class="toc-chip" type="button">어떤 AI인가요</button>
+        <button id="tocChipFree" class="toc-chip" type="button">무료로 쓸 수 있나요</button>
+        <button id="tocChipOrder" class="toc-chip" type="button">초대 받는 순서</button>
+        <button id="tocChipTips" class="toc-chip" type="button">실제 활용 팁</button>
+        <button id="tocChipBenefit" class="toc-chip" type="button">혜택은 어떻게 되나요</button>
+        <button id="tocChipCheck" class="toc-chip" type="button">넣기 전에 확인할 점</button>
+        <button id="tocChipFaq" class="toc-chip" type="button">자주 묻는 질문</button>
+      </div>
+    </section>
+
+    <section id="guideSecWhat" class="panel guide-section" aria-labelledby="guideWhatTitle">
+      <h3 id="guideWhatTitle" class="guide-h3">어떤 AI인가요</h3>
+      <p id="guideWhatLine" class="guide-p">서비스 소개를 불러오는 중이에요.</p>
+      <p id="guideWhatInvite" class="guide-note">초대 방식은 공식 확인 전이에요.</p>
+    </section>
+
+    <section id="guideSecFree" class="panel guide-section" aria-labelledby="guideFreeTitle">
+      <h3 id="guideFreeTitle" class="guide-h3">무료로 쓸 수 있나요</h3>
+      <p id="guideFreeText" class="guide-p">무료 제공 여부와 무료 한도는 공식 안내 확인 전이에요. 가입 전에 서비스 공식 요금 안내를 확인해 주세요.</p>
+    </section>
+
+    <section id="guideSecOrder" class="panel guide-section" aria-labelledby="guideOrderTitle">
+      <h3 id="guideOrderTitle" class="guide-h3">초대 받는 순서</h3>
+      <ol class="guide-steps">
+        <li><strong>코드 받기</strong> 화면에서 이 서비스 카드를 누르면 코드와 복사 버튼이 나타나요.</li>
+        <li>받은 코드를 복사해 해당 서비스의 가입 화면에 붙여 넣어요.</li>
+        <li>코드가 잘 되면 <strong>됐어요</strong>를 한 번, 안 되면 복사하고 5초 뒤 <strong>안 됨 신고</strong>를 눌러 주세요.</li>
+      </ol>
+      <p id="guideOrderNote" class="guide-note">초대 방식은 공식 확인 전이에요.</p>
+    </section>
+
+    <section id="guideSecTips" class="panel guide-section" aria-labelledby="guideTipsTitle">
+      <h3 id="guideTipsTitle" class="guide-h3">실제 활용 팁</h3>
+      <p id="guideTipsText" class="guide-p">서비스별 실제 활용 팁은 공식 안내 확인 전이에요. 확인되지 않은 팁은 지어내지 않고, 공식 안내를 확인하는 대로 이 자리에 정리할게요.</p>
+    </section>
+
+    <section id="guideSecBenefit" class="panel guide-section" aria-labelledby="guideBenefitTitle">
+      <h3 id="guideBenefitTitle" class="guide-h3">혜택은 어떻게 되나요</h3>
+      <p id="guideBenefitText" class="guide-p">서비스마다 초대 혜택이 다르거나 없을 수 있어요. 혜택 내용과 수치는 공식 안내 확인 전이에요.</p>
+    </section>
+
+    <section id="guideSecCheck" class="panel guide-section" aria-labelledby="guideCheckTitle">
+      <h3 id="guideCheckTitle" class="guide-h3">넣기 전에 확인할 점</h3>
+      <ul class="guide-list">
+        <li>이 허브에는 초대 링크(주소)가 아니라 초대코드만 올립니다. 서비스 공식 안내가 초대 링크 방식이어도 링크 주소는 넣지 말고 초대코드만 입력해 주세요.</li>
+        <li>서비스마다 코드당 사용 인원·만료 기간이 달라요. 공식 안내 확인 전이니 가입 화면의 안내를 함께 확인해 주세요.</li>
+        <li>초대코드는 서비스의 공식 가입 화면에만 입력하고, 이 화면에는 개인정보·결제 정보를 넣지 마세요.</li>
+        <li>기한이 지났거나 신고가 많은 코드는 안 될 수 있어요. 안 되면 복사하고 5초 뒤 ‘안 됨 신고’를 눌러 다른 사람도 알게 해 주세요.</li>
+      </ul>
+    </section>
+
+    <section id="guideSecFaq" class="panel guide-section" aria-labelledby="guideFaqTitle">
+      <h3 id="guideFaqTitle" class="guide-h3">자주 묻는 질문</h3>
+      <div class="guide-faq-item">
+        <p class="faq-q">초대코드가 없어도 가입할 수 있나요?</p>
+        <p class="faq-a">서비스마다 달라요. 공식 가입 화면에 초대코드가 필수인지 선택인지 적혀 있으니 함께 확인해 주세요.</p>
+      </div>
+      <div class="guide-faq-item">
+        <p class="faq-q">초대코드를 여러 사람이 쓸 수 있나요?</p>
+        <p class="faq-a">서비스마다 코드당 인원과 만료 기간이 달라요. 공식 안내 확인 전이에요.</p>
+      </div>
+      <div class="guide-faq-item">
+        <p class="faq-q">초대코드가 안 되면 어떻게 하나요?</p>
+        <p class="faq-a">코드를 복사한 뒤 5초가 지나면 목록 카드에서 ‘안 됨 신고’를 누를 수 있어요. 신고가 접수되면 다른 사람도 알 수 있게 표시돼요.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>개인정보·결제 정보는 입력하지 마세요. 초대코드는 서비스 공식 가입 화면에서만 입력하세요.</p>
+    <p>신고 중복 방지는 이 브라우저 저장소의 익명 토큰 기준 <strong>토큰당 1회</strong>이며, 사람당 1회를 보장하지 않아요.</p>
+  </footer>
+</main>
+
+<!-- 문의·제보 창구(11차): 개인 메일 주소·개인정보 입력 없이 허브 안에서 운영자에게 전달 · 6자리 무작위 조회키(혼동 문자 0·O·1·I 제외)로 내 문의 확인 -->
+<div id="feedbackModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="modal-head">
+      <h2 id="fbTitle">문의·제보</h2>
+      <button id="fbCloseBtn" class="btn ghost small" type="button">닫기</button>
+    </div>
+    <p class="hint">불편한 점이나 전하고 싶은 말을 남겨 주세요. 운영자에게 전달돼요. 이름·메일 주소·전화번호 같은 개인정보는 적지 마세요.</p>
+    <p class="fb-note" id="fbAiNotice">문의·제보의 답변은 AI가 작성해 드립니다.</p>
+    <p class="fb-note" id="fbDevNotice">이 허브는 AI로 개발되어 아직 부족한 점이 있을 수 있어요. 오류나 불편한 점을 제보해 주시면 빠른 시간 안에 보완하겠습니다.</p>
+
+    <div class="fb-tabs" role="tablist" aria-label="문의·제보 창구 보기">
+      <button id="fbTabSubmit" class="fb-tab active" type="button" role="tab" aria-selected="true" aria-controls="fbSubmitPanel">문의·제보 남기기</button>
+      <button id="fbTabLookup" class="fb-tab" type="button" role="tab" aria-selected="false" aria-controls="fbLookupPanel">내 문의 확인</button>
+    </div>
+
+    <div id="fbSubmitPanel" role="tabpanel" aria-labelledby="fbTabSubmit">
+      <form id="fbForm" novalidate>
+        <label for="fbType">유형</label>
+        <select id="fbType" name="fbType" aria-describedby="fbTypeErr">
+          <option value="">유형을 선택하세요</option>
+          <option value="불편·오류">불편·오류</option>
+          <option value="코드·서비스 요청">코드·서비스 요청</option>
+          <option value="개선 제안">개선 제안</option>
+          <option value="기타">기타</option>
+        </select>
+        <p class="field-err" id="fbTypeErr" role="alert" hidden></p>
+
+        <label for="fbBody">내용 (필수)</label>
+        <textarea id="fbBody" name="fbBody" rows="5" maxlength="1000" placeholder="예: ○○ 서비스 초대코드가 안 돼요 / 이런 기능이 있었으면 좋겠어요 (10~1,000자)" aria-describedby="fbBodyHelp fbBodyErr"></textarea>
+        <p class="field-help" id="fbBodyHelp">10~1,000자 · <span id="fbBodyCount">0</span>/1,000자</p>
+        <p class="field-err" id="fbBodyErr" role="alert" hidden></p>
+
+        <p class="field-err" id="fbErr" role="alert" hidden></p>
+        <button id="fbSubmitBtn" class="btn primary block" type="submit">보내기</button>
+      </form>
+    </div>
+
+    <div id="fbLookupPanel" role="tabpanel" aria-labelledby="fbTabLookup" hidden>
+      <label for="fbKeyInput">조회키</label>
+      <input id="fbKeyInput" name="fbKeyInput" type="text" autocomplete="off" maxlength="12" placeholder="문의 접수 때 받은 6자리 조회키 (예: A7K9M2)" aria-describedby="fbKeyHelp fbKeyErr">
+      <p class="field-help" id="fbKeyHelp">문의를 접수했을 때 한 번만 보여 드린 6자리 조회키예요. 소문자·공백·하이픈은 넣어도 자동으로 정리돼요. 분실하면 복구할 수 없어요.</p>
+      <p class="field-err" id="fbKeyErr" role="alert" hidden></p>
+      <button id="fbLookupBtn" class="btn primary block" type="button">내 문의 확인</button>
+      <p class="field-err" id="fbLookupErr" role="alert" hidden></p>
+
+      <div id="fbLookupResult" class="fb-result" hidden>
+        <h3 class="fb-result-title">내 문의 내용</h3>
+        <dl class="fb-result-dl">
+          <dt>접수일시</dt><dd id="fbResAt"></dd>
+          <dt>유형</dt><dd id="fbResType"></dd>
+          <dt>상태</dt><dd id="fbResStatus"></dd>
+        </dl>
+        <p class="fb-label">문의 내용</p>
+        <p class="fb-text" id="fbResBody"></p>
+        <p class="fb-label">AI 답변 <span class="fb-label-note">(답변은 AI가 작성해 드립니다)</span></p>
+        <p class="fb-text fb-answer" id="fbResAnswer"></p>
+        <p class="fb-label">내 추가 답변</p>
+        <p class="fb-text fb-replies" id="fbResReplies"></p>
+
+        <div id="fbReplyBox">
+          <label for="fbReply">추가 답변 남기기</label>
+          <textarea id="fbReply" name="fbReply" rows="3" maxlength="500" placeholder="추가로 알려 주실 내용을 적어 주세요 (2~500자)" aria-describedby="fbReplyHelp fbReplyErr"></textarea>
+          <p class="field-help" id="fbReplyHelp">내 문의에 이어서 남길 내용이에요. 2~500자 · <span id="fbReplyCount">0</span>/500자</p>
+          <p class="field-err" id="fbReplyErr" role="alert" hidden></p>
+          <button id="fbReplyBtn" class="btn secondary block" type="button">추가 답변 보내기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="fbDonePanel" hidden>
+      <h3 id="fbDoneTitle" class="fb-done-title">문의가 접수되었어요</h3>
+      <p class="fb-note" id="fbDoneAiNotice">문의·제보의 답변은 AI가 작성해 드립니다.</p>
+      <p class="hint" id="fbDoneKeyNote">아래 조회키는 지금 한 번만 보여 드려요. 분실 시 복구할 수 없으니 따로 저장해 주세요.</p>
+      <div class="lookup-key-box">
+        <code id="fbKeyValue" class="lookup-key-value"></code>
+        <button id="fbKeyCopyBtn" class="btn secondary small" type="button">조회키 복사</button>
+      </div>
+      <p class="field-help" id="fbDoneHelp">나중에 상단 '문의·제보' → '내 문의 확인'에 이 조회키를 넣으면 내 문의 내용과 AI 답변을 볼 수 있어요. 창을 닫으면 이 조회키는 다시 보이지 않아요.</p>
+      <p class="field-help" id="fbDoneMeta"></p>
+      <button id="fbDoneCloseBtn" class="btn primary block" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOKEN_KEY = 'ich_client_token_v1';
+  var state = {
+    items: [],
+    services: [],   // 서비스목록 정본 (등록 드롭다운·검색 필터 공용)
+    filter: '',     // '' = 전체 서비스
+    revealed: {},   // id -> code (이번 화면에서 받은 코드만)
+    noCode: {},     // id -> true (받기 실패로 남은 코드가 없을 때 복사 자리에 안내 표시)
+    copied: {},     // id -> true ('복사' 버튼으로 복사를 마친 코드 — 안 됨 신고 활성 조건)
+    reportUnlockAt: {}, // id -> 시각(ms) (복사 후 5초 지연이 끝나는 시각 — 그 전에는 안 됨 신고 비활성)
+    copyFailed: {}, // id -> true (자동 복사 실패로 수동 복사 확인 버튼을 보여 줄 때)
+    reported: {},   // id -> true (이 브라우저 토큰으로 이미 신고한 코드 — 신고 버튼 비활성 유지)
+    success: {},    // id -> true (이 브라우저 토큰으로 이미 「됐어요」 작동 확인을 남긴 코드)
+    busy: {},
+    loading: false,
+    servicesLoading: false,
+    servicesLoaded: false,
+    tab: 'receive',      // 'receive' = 코드 받기 · 'mine' = 내 초대장 (큰 상단 탭)
+    gridFilter: 'all',   // 'all' = 전체 · 'avail' = 바로 받기 가능 (서비스 카드 필터 칩)
+    phone: 'all',        // 'all' = 둘 다 · 'iphone' · 'android' (한눈 비교 폰 필터)
+    subTab: 'compare',   // 'compare' = 한눈 비교 · 'how' = 사용법 · 'faq' = 자주 묻는 질문
+    guideService: '',    // '' = 닫힘 · 서비스명 = 서비스별 가입 가이드 화면(#panelGuide) 열림
+    guideReturnTab: 'receive' // '← 목록으로'로 돌아갈 큰 탭
+  };
+
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('listEmpty');
+  var refreshBtn = document.getElementById('refreshBtn');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var svcFilterSelect = document.getElementById('svcFilter');
+  var filterCountEl = document.getElementById('filterCount');
+
+  var regForm = document.getElementById('regForm');
+  var svcInput = document.getElementById('svc');
+  var codeInput = document.getElementById('code');
+  var svcErr = document.getElementById('svcErr');
+  var codeErr = document.getElementById('codeErr');
+  var regErr = document.getElementById('regErr');
+  var regBtn = document.getElementById('regBtn');
+
+  var repForm = document.getElementById('repForm');
+  var oldIdInput = document.getElementById('oldId');
+  var repSvcInput = document.getElementById('repSvc');
+  var repCodeInput = document.getElementById('repCode');
+  var repErr = document.getElementById('repErr');
+  var repBtn = document.getElementById('repBtn');
+  var codeHelpEl = document.getElementById('codeHelp');
+  var repCodeHelpEl = document.getElementById('repCodeHelp');
+
+  /* ---------- 서비스별 초대코드 입력 예시(placeholder) ---------- */
+  /* - 공개 안내에서 형식이 확인된 서비스만 가짜 패턴 예시(예: AB12CD)를 쓰고,
+       형식이 확인되지 않은 서비스는 '공식 형식 미확인' 일반 예시로 정직하게 표시
+     - 서비스 공식 방식이 초대 링크여도 이 허브에는 링크(URL)를 넣을 수 없고 초대코드만 입력
+     - 실제 초대코드·개인 추천 링크는 절대 넣지 않음 (모든 예시는 지어낸 패턴) */
+  var CODE_PLACEHOLDER_DEFAULT = '서비스를 먼저 선택하세요';
+  var CODE_HELP_DEFAULT = '서비스를 선택하면 입력 예시가 바뀌어요. 링크(https://…)는 넣을 수 없고 초대코드만 입력해요. 영문·숫자·하이픈(-)·밑줄(_) · 공백/하이픈/대소문자 무시 중복 차단';
+  var CODE_HINT_UNKNOWN = {
+    placeholder: '예: ABC-1234 (공식 형식 미확인)',
+    help: '공식 초대코드 형식은 확인되지 않았어요. 링크는 넣지 말고 초대코드만 입력해 주세요. 영문·숫자·하이픈(-)·밑줄(_)만 입력할 수 있어요.'
+  };
+  var CODE_HINT_KNOWN_HELP = '공개 안내에서 확인된 형식 예시예요(공식 문서 확인 전). 서비스 공식 방식이 초대 링크여도 링크는 넣지 말고 초대코드만 입력해 주세요. 영문·숫자·하이픈(-)·밑줄(_)만 가능해요.';
+  var CODE_HINTS = {
+    'Pickle': { placeholder: '예: AB12CD34EF (8~12자리 영문·숫자 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'Muse': { placeholder: '예: AB12CD (6자리 영문·숫자 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'Keyring (키링)': { placeholder: '예: AB12CD34 (8자리 영문·숫자 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'vooy (부이)': { placeholder: '예: VY-ABCD-1234 (VY- 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'Cue by Manus (큐브)': { placeholder: '예: AB12C (5자리 영문·숫자 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'Manus': { placeholder: '예: ABCDEFGHJKLMNP (14자리 영문·숫자 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'NAVER Bird': { placeholder: '예: BIRD-ABCD1234 (BIRD- 형식 예시)', help: CODE_HINT_KNOWN_HELP },
+    'Hark': CODE_HINT_UNKNOWN,
+    'Aside': CODE_HINT_UNKNOWN,
+    'Claude Duet': CODE_HINT_UNKNOWN
+  };
+
+  function codeHintFor(serviceName) {
+    var name = String(serviceName || '').trim();
+    if (!name) return { placeholder: CODE_PLACEHOLDER_DEFAULT, help: CODE_HELP_DEFAULT };
+    if (Object.prototype.hasOwnProperty.call(CODE_HINTS, name)) return CODE_HINTS[name];
+    return CODE_HINT_UNKNOWN;
+  }
+
+  function applyCodeHint(serviceName, inputEl, helpEl) {
+    var hint = codeHintFor(serviceName);
+    if (inputEl) inputEl.setAttribute('placeholder', hint.placeholder);
+    if (helpEl) helpEl.textContent = hint.help;
+  }
+
+  /* ---------- 유틸 ---------- */
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function toast(msg, kind) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast' + (kind ? ' ' + kind : '');
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3400);
+  }
+
+  function getToken() {
+    try {
+      var saved = localStorage.getItem(TOKEN_KEY);
+      if (saved && /^[A-Za-z0-9_-]{16,128}$/.test(saved)) return saved;
+    } catch (e) { /* 저장소 사용 불가 시 메모리 토큰 */ }
+    var bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    var hex = '';
+    for (var j = 0; j < bytes.length; j++) {
+      var h = bytes[j].toString(16);
+      hex += h.length === 1 ? '0' + h : h;
+    }
+    try { localStorage.setItem(TOKEN_KEY, hex); } catch (e2) { /* 무시 */ }
+    return hex;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallbackCopy(text); }
+      );
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ---------- 서버 호출 어댑터 (google.script.run → 정적 호스팅은 fetch) ----------
+   * - Apps Script 웹앱 안에서 열리면(google.script.run 있음) 기존과 똑같이 google.script.run 사용
+   * - GitHub Pages / Cloudflare Pages 같은 정적 호스팅에서는 google.script.run이 없으므로
+   *   API_BASE_URL(Apps Script 배포 /exec 주소)로 fetch() JSON 호출
+   *   → 백엔드 Code.gs에 static-api 패치(doPost · doGet ?api=)를 먼저 반영해야 응답해요
+   * - 쓰기 요청은 Content-Type: text/plain 으로 보내 브라우저 사전 확인(preflight)을 피하고,
+   *   읽기(getList·getServices)가 fetch로 실패(또는 13초 타임아웃)하면 JSONP(callback)로 한 번 더 시도
+   */
+  var API_BASE_URL = 'https://script.google.com/macros/s/AKfycbyBe-znL6lkpSWRwuyBgSPrqAsgpDH2fgQ9KYg1lQAMSfuSFMeM6iVhd00tLJw2HeRhQA/exec'; // 배포 후 새 /exec 주소가 다르면 이 한 줄만 교체
+  var API_TIMEOUT_MS = 13000; // fetch 응답 대기 한도(12~15초) — 넘기면 AbortController로 중단, 읽기는 JSONP 재시도
+  var STATIC_READ_ACTIONS = { getList: true, getServices: true };
+
+  function hasAppsScriptRun() {
+    return typeof google !== 'undefined' && !!google && !!google.script && !!google.script.run;
+  }
+
+  function apiFetch(action, args) {
+    var payload = JSON.stringify({ action: action, args: args || [] });
+    return new Promise(function (resolve, reject) {
+      if (typeof fetch !== 'function') { reject(new Error('FETCH_UNAVAILABLE')); return; }
+      var controller = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timedOut = false;
+      var timer = null;
+      var opts = {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      };
+      function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+      if (controller) {
+        opts.signal = controller.signal;
+        timer = setTimeout(function () {
+          timedOut = true;
+          try { controller.abort(); } catch (e) { /* 이미 끝난 요청이면 무시 */ }
+        }, API_TIMEOUT_MS);
+      }
+      fetch(API_BASE_URL, opts).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      }).then(function (text) {
+        clearTimer();
+        var data;
+        try { data = JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
+        resolve(data);
+      }).catch(function (err) {
+        clearTimer();
+        var failErr = timedOut ? new Error('TIMEOUT') : err;
+        if (STATIC_READ_ACTIONS[action]) {
+          apiJsonp(action, args).then(resolve, function () { reject(failErr); });
+        } else {
+          reject(failErr);
+        }
+      });
+    });
+  }
+
+  function apiJsonp(action, args) {
+    return new Promise(function (resolve, reject) {
+      if (typeof document === 'undefined' || !document || !document.createElement) { reject(new Error('NO_DOCUMENT')); return; }
+      var cbName = '__ichJsonpCb' + Date.now() + Math.floor(Math.random() * 100000);
+      var script = document.createElement('script');
+      var timer = setTimeout(function () { cleanup(); reject(new Error('JSONP_TIMEOUT')); }, 12000);
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cbName] = function (data) { cleanup(); resolve(data); };
+      script.onerror = function () { cleanup(); reject(new Error('JSONP_ERROR')); };
+      script.src = API_BASE_URL + '?api=' + encodeURIComponent(action) + '&args=' + encodeURIComponent(JSON.stringify(args || [])) + '&callback=' + cbName;
+      (document.head || document.body || document.documentElement).appendChild(script);
+    });
+  }
+
+  function rpcGetList() {
+    if (!hasAppsScriptRun()) return apiFetch('getList', []);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getList();
+    });
+  }
+  function rpcGetServices() {
+    if (!hasAppsScriptRun()) return apiFetch('getServices', []);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getServices();
+    });
+  }
+  function rpcClaim(id, token) {
+    if (!hasAppsScriptRun()) return apiFetch('claimCode', [id, token]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).claimCode(id, token);
+    });
+  }
+  function rpcRegister(serviceName, code, token) {
+    if (!hasAppsScriptRun()) return apiFetch('registerCode', [serviceName, code, token]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).registerCode(serviceName, code, token);
+    });
+  }
+  function rpcReport(id, token) {
+    if (!hasAppsScriptRun()) return apiFetch('reportCode', [id, token]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).reportCode(id, token);
+    });
+  }
+  function rpcSuccess(id, token) {
+    if (!hasAppsScriptRun()) return apiFetch('markSuccess', [id, token]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).markSuccess(id, token);
+    });
+  }
+  function rpcReplace(oldId, serviceName, code, token) {
+    if (!hasAppsScriptRun()) return apiFetch('replaceCode', [oldId, serviceName, code, token]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).replaceCode(oldId, serviceName, code, token);
+    });
+  }
+  function rpcSubmitFeedback(payload) {
+    if (!hasAppsScriptRun()) return apiFetch('submitFeedback', [payload]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).submitFeedback(payload);
+    });
+  }
+  function rpcLookupFeedback(payload) {
+    if (!hasAppsScriptRun()) return apiFetch('lookupFeedback', [payload]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).lookupFeedback(payload);
+    });
+  }
+  function rpcReplyFeedback(payload) {
+    if (!hasAppsScriptRun()) return apiFetch('replyFeedback', [payload]);
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).replyFeedback(payload);
+    });
+  }
+
+  /* ---------- 서비스 목록 (등록 드롭다운 · 검색 필터 공용 정본) ---------- */
+
+  function serviceExists(name) {
+    for (var i = 0; i < state.services.length; i++) {
+      if (state.services[i].name === name) return true;
+    }
+    return false;
+  }
+
+  function populateServiceSelect(selectEl, keepValue) {
+    // 첫 번째 option(전체 서비스 / 서비스 목록에서 선택…)은 HTML에 있는 그대로 둠
+    while (selectEl.options.length > 1) selectEl.remove(1);
+    for (var i = 0; i < state.services.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = state.services[i].name;
+      opt.textContent = state.services[i].name;
+      selectEl.appendChild(opt);
+    }
+    selectEl.value = (keepValue && serviceExists(keepValue)) ? keepValue : '';
+  }
+
+  function loadServices() {
+    if (state.servicesLoading) return Promise.resolve();
+    state.servicesLoading = true;
+    return rpcGetServices().then(function (res) {
+      if (!res || !res.ok) {
+        toast((res && res.message) || '서비스 목록을 불러오지 못했어요.', 'error');
+        return;
+      }
+      state.services = res.services || [];
+      state.servicesLoaded = true;
+      if (state.filter && !serviceExists(state.filter)) state.filter = '';
+      populateServiceSelect(svcFilterSelect, state.filter);
+      populateServiceSelect(svcInput, svcInput.value);
+      populateServiceSelect(repSvcInput, repSvcInput.value);
+      if (!state.filter) svcFilterSelect.value = '';
+      applyCodeHint(svcInput.value, codeInput, codeHelpEl);
+      applyCodeHint(repSvcInput.value, repCodeInput, repCodeHelpEl);
+      render();
+    }).catch(function () {
+      toast('서비스 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+    }).finally(function () {
+      state.servicesLoading = false;
+    });
+  }
+
+  /* ---------- 목록 렌더링 ---------- */
+
+  function filteredItems() {
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      if (!state.filter || state.items[i].serviceName === state.filter) out.push(state.items[i]);
+    }
+    // 13차: '됐어요' 작동 확인이 있는 코드를 앞에 두고, 확인 건수·최근 시각이 큰 순서로 정렬(같으면 원래 순서)
+    var rows = [];
+    for (var s = 0; s < out.length; s++) rows.push({ item: out[s], idx: s });
+    rows.sort(function (a, b) {
+      var ac = Number(a.item.successCount) || 0;
+      var bc = Number(b.item.successCount) || 0;
+      if ((ac > 0) !== (bc > 0)) return ac > 0 ? -1 : 1;
+      if (ac !== bc) return bc - ac;
+      var at = String(a.item.lastSuccessAt || '');
+      var bt = String(b.item.lastSuccessAt || '');
+      if (at !== bt) return at < bt ? 1 : -1;
+      return a.idx - b.idx;
+    });
+    var sorted = [];
+    for (var k = 0; k < rows.length; k++) sorted.push(rows[k].item);
+    return sorted;
+  }
+
+  /* ---------- 1순위 UI 개편(링클 벤치마킹): 서비스 카드·통계 4칸·큰 받기 카드·안내 소탭 ---------- */
+  // QuickJS 렌더 점검에는 document.getElementById가 없으므로, 없으면 null로 두고 갱신을 건너뛴다.
+  function uiEl(id) {
+    if (typeof document === 'undefined' || !document || typeof document.getElementById !== 'function') return null;
+    return document.getElementById(id);
+  }
+
+  /* 정본 서비스 한 줄 설명·초대 방식 (공식 확인 전 내용은 과장 없이 '미확인'으로 표시) */
+  var SERVICE_GUIDE = {
+    'Pickle': {
+      line: '피클 앱 · 공식 도움말 기준 초대 링크로 친구를 부를 수 있어요. 이 허브에는 링크가 아니라 초대코드만 올려요.',
+      invite: '링크별 남은 자리 수는 다르고, 소진되면 마감돼요(공식 도움말 기준). 이 허브에는 링크 없이 초대코드만 입력할 수 있어요. 만료일은 공식 확인 전이에요.'
+    },
+    'Muse': {
+      line: '공식 소개는 확인 전이에요. 가입 후 48시간 안에 코드를 넣는다는 비공식 사례가 있어요.',
+      invite: '공식 인원·만료 미확인 · 비공식 최대 30명 사례가 있어요.'
+    },
+    'Keyring (키링)': {
+      line: '키링 앱 · 2026-12-09 비공식 확인 기준 코드 없이도 앱 가입이 가능했어요(공식 확인 전).',
+      invite: '공식 인원·만료 미확인 · 비공식 잔여 3회 사례가 있어요.'
+    },
+    'vooy (부이)': {
+      line: '초대제로 온보딩하는 AI 컴패니언 앱이에요.',
+      invite: '소수만 입장하는 초대권 운영 · 코드당 인원·만료는 미확인이에요.'
+    },
+    'Cue by Manus (큐브)': {
+      line: 'Manus의 Cue(큐)예요. 공식 도움말에 코드당 사용 한도가 있다고 안내돼 있어요.',
+      invite: '코드당 최대 사용 한도 있음(숫자 비공개) · 소진 시 마감 · 만료일 비공개(공식 도움말).'
+    },
+    'Manus': {
+      line: 'Manus AI 에이전트예요. 초대 조건은 공식 확인 전이에요.',
+      invite: '초대 방식·인원·만료 공식 미확인.'
+    },
+    'NAVER Bird': {
+      line: '네이버 버드예요. 자체 안내 기준 초대 1건(링크)당 1명이에요. 이 허브에는 링크가 아니라 초대코드만 올려요.',
+      invite: '초대 1건(링크)당 1명 · 재사용 불가 · 생성 후 7일 만료(자체 안내). 이 허브에는 초대코드만 입력할 수 있어요.'
+    },
+    'Hark': {
+      line: '공식 소개·초대 방식은 아직 확인 전이에요.',
+      invite: '초대 방식 공식 미확인.'
+    },
+    'Aside': {
+      line: '공식 소개·초대 방식은 아직 확인 전이에요.',
+      invite: '초대 방식 공식 미확인.'
+    },
+    'Claude Duet': {
+      line: '공식 소개·초대 방식은 아직 확인 전이에요(비공식 3장 사례).',
+      invite: '공식 미확인 · 비공식 3장 사례가 있어요.'
+    }
+  };
+
+  function serviceGuideFor(name) {
+    if (Object.prototype.hasOwnProperty.call(SERVICE_GUIDE, name)) return SERVICE_GUIDE[name];
+    return { line: '공식 소개 확인 전이에요. 가입 전 공식 안내를 확인해 주세요.', invite: '초대 방식 공식 미확인.' };
+  }
+
+  var hub = {
+    tabReceive: uiEl('tabReceive'),
+    tabMine: uiEl('tabMine'),
+    bigTabs: uiEl('bigTabs'),
+    panelReceive: uiEl('panelReceive'),
+    panelMine: uiEl('panelMine'),
+    panelGuide: uiEl('panelGuide'),
+    codePanel: uiEl('codePanel'),
+    usageDetails: uiEl('usageDetails'),
+    bigClaimGuideBtn: uiEl('bigClaimGuideBtn'),
+    guideBackBtn: uiEl('guideBackBtn'),
+    guideCrumbHub: uiEl('guideCrumbHub'),
+    guideCrumbSvc: uiEl('guideCrumbSvc'),
+    guidePageTitle: uiEl('guidePageTitle'),
+    guidePageSub: uiEl('guidePageSub'),
+    guidePageIntro: uiEl('guidePageIntro'),
+    guideDisclosure1: uiEl('guideDisclosure1'),
+    guideDisclosure2: uiEl('guideDisclosure2'),
+    guideCtaBtn: uiEl('guideCtaBtn'),
+    guideAdSlot: uiEl('guideAdSlot'),
+    guideWhatLine: uiEl('guideWhatLine'),
+    guideWhatInvite: uiEl('guideWhatInvite'),
+    guideFreeText: uiEl('guideFreeText'),
+    guideOrderNote: uiEl('guideOrderNote'),
+    guideTipsText: uiEl('guideTipsText'),
+    guideBenefitText: uiEl('guideBenefitText'),
+    chipAll: uiEl('chipAll'),
+    chipAvail: uiEl('chipAvail'),
+    chipAllCount: uiEl('chipAllCount'),
+    chipAvailCount: uiEl('chipAvailCount'),
+    svcGrid: uiEl('svcGrid'),
+    statAvailable: uiEl('statAvailable'),
+    statCheck: uiEl('statCheck'),
+    statTotal: uiEl('statTotal'),
+    statServices: uiEl('statServices'),
+    rankList: uiEl('rankList'),
+    bigClaim: uiEl('bigClaim'),
+    bigClaimSvc: uiEl('bigClaimSvc'),
+    bigClaimCount: uiEl('bigClaimCount'),
+    bigClaimBtn: uiEl('bigClaimBtn'),
+    svcFilterSel: uiEl('svcFilter'),
+    subTabCompare: uiEl('subTabCompare'),
+    subTabHow: uiEl('subTabHow'),
+    subTabFaq: uiEl('subTabFaq'),
+    comparePanel: uiEl('comparePanel'),
+    howPanel: uiEl('howPanel'),
+    faqPanel: uiEl('faqPanel'),
+    phoneAll: uiEl('phoneAll'),
+    phoneIphone: uiEl('phoneIphone'),
+    phoneAndroid: uiEl('phoneAndroid'),
+    phoneNote: uiEl('phoneNote'),
+    compareList: uiEl('compareList')
+  };
+
+  /* 문의·제보 창구 요소 (헤더 버튼 → 인앱 모달 · 10차: 무작위 조회키·내 문의 확인) */
+  var fb = {
+    openBtn: uiEl('feedbackOpenBtn'),
+    modal: uiEl('feedbackModal'),
+    closeBtn: uiEl('fbCloseBtn'),
+    tabSubmit: uiEl('fbTabSubmit'),
+    tabLookup: uiEl('fbTabLookup'),
+    submitPanel: uiEl('fbSubmitPanel'),
+    lookupPanel: uiEl('fbLookupPanel'),
+    donePanel: uiEl('fbDonePanel'),
+    form: uiEl('fbForm'),
+    type: uiEl('fbType'),
+    body: uiEl('fbBody'),
+    bodyCount: uiEl('fbBodyCount'),
+    typeErr: uiEl('fbTypeErr'),
+    bodyErr: uiEl('fbBodyErr'),
+    formErr: uiEl('fbErr'),
+    submitBtn: uiEl('fbSubmitBtn'),
+    keyInput: uiEl('fbKeyInput'),
+    keyErr: uiEl('fbKeyErr'),
+    lookupErr: uiEl('fbLookupErr'),
+    lookupBtn: uiEl('fbLookupBtn'),
+    lookupResult: uiEl('fbLookupResult'),
+    resAt: uiEl('fbResAt'),
+    resType: uiEl('fbResType'),
+    resStatus: uiEl('fbResStatus'),
+    resBody: uiEl('fbResBody'),
+    resAnswer: uiEl('fbResAnswer'),
+    resReplies: uiEl('fbResReplies'),
+    reply: uiEl('fbReply'),
+    replyCount: uiEl('fbReplyCount'),
+    replyErr: uiEl('fbReplyErr'),
+    replyBtn: uiEl('fbReplyBtn'),
+    keyValue: uiEl('fbKeyValue'),
+    keyCopyBtn: uiEl('fbKeyCopyBtn'),
+    doneMeta: uiEl('fbDoneMeta'),
+    doneCloseBtn: uiEl('fbDoneCloseBtn')
+  };
+
+  function serviceCounts() {
+    var map = {};
+    var i;
+    for (i = 0; i < state.services.length; i++) map[state.services[i].name] = 0;
+    for (i = 0; i < state.items.length; i++) {
+      var name = state.items[i].serviceName;
+      if (Object.prototype.hasOwnProperty.call(map, name)) map[name]++;
+    }
+    return map;
+  }
+
+  function hubStats() {
+    var available = 0, check = 0;
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].status === '확인필요') check++;
+      else available++;
+    }
+    return { available: available, check: check, total: state.items.length, services: state.services.length };
+  }
+
+  function rankedServices(counts) {
+    var arr = [];
+    for (var i = 0; i < state.services.length; i++) {
+      var c = counts[state.services[i].name] || 0;
+      if (c > 0) arr.push({ name: state.services[i].name, count: c, order: i });
+    }
+    arr.sort(function (a, b) { return (b.count - a.count) || (a.order - b.order); });
+    return arr;
+  }
+
+  function bigClaimSummary() {
+    var name = state.filter || '';
+    if (!name) {
+      return {
+        ready: false, service: '', count: 0, firstId: null,
+        title: '서비스를 먼저 골라 주세요',
+        sub: '위의 서비스 카드나 서비스별 보기에서 고르면 바로 받을 수 있어요.',
+        btn: '코드 받기',
+        blockedReason: '서비스를 먼저 골라 주세요'
+      };
+    }
+    var n = 0, firstId = null;
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].serviceName === name) {
+        n++;
+        if (!firstId) firstId = state.items[i].id;
+      }
+    }
+    if (n === 0) {
+      return {
+        ready: false, service: name, count: 0, firstId: null,
+        title: name,
+        sub: '지금은 코드가 없어요',
+        btn: name + ' 코드 받기',
+        blockedReason: '지금은 코드가 없어요'
+      };
+    }
+    return {
+      ready: true, service: name, count: n, firstId: firstId,
+      title: name,
+      sub: '받을 수 있는 초대장이 ' + n + '개 있어요',
+      btn: name + ' 코드 받기',
+      blockedReason: ''
+    };
+  }
+
+  /* ---------- 13차: 작동 확인 표시 도우미 (건수 + 마지막 확인 시각 · 성공률 % 없음) ---------- */
+
+  function parseServerTime(text) {
+    var s = String(text || '').trim();
+    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(s);
+    if (!m) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 9, Number(m[5]));
+  }
+
+  function kstParts(ms) {
+    var d = new Date(ms + 9 * 3600 * 1000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: d.getUTCHours(), mm: d.getUTCMinutes() };
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function formatSuccessTime(text, nowMs) {
+    var t = parseServerTime(text);
+    if (isNaN(t)) return '';
+    var now = (typeof nowMs === 'number') ? nowMs : Date.now();
+    var diff = now - t;
+    if (diff < 0) diff = 0;
+    if (diff < 60 * 1000) return '방금 확인';
+    if (diff < 60 * 60 * 1000) return Math.floor(diff / 60000) + '분 전';
+    var a = kstParts(t), b = kstParts(now);
+    var hm = pad2(a.hh) + ':' + pad2(a.mm);
+    if (a.y === b.y && a.m === b.m && a.d === b.d) return '오늘 ' + hm;
+    var todayNum = Date.UTC(b.y, b.m - 1, b.d);
+    var thatNum = Date.UTC(a.y, a.m - 1, a.d);
+    if (todayNum - thatNum === 24 * 3600 * 1000) return '어제 ' + hm;
+    return a.m + '월 ' + a.d + '일 ' + hm;
+  }
+
+  function serviceSuccessSummary(serviceName) {
+    var total = 0, last = '';
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      if (it.serviceName !== serviceName) continue;
+      total += Number(it.successCount) || 0;
+      var at = String(it.lastSuccessAt || '');
+      if (at && (!last || at > last)) last = at;
+    }
+    return { total: total, last: last };
+  }
+
+  function successSummaryText(total, last) {
+    if (!total || total <= 0) return '작동 확인 전';
+    var when = formatSuccessTime(last);
+    return '작동 확인 ' + total + '건' + (when ? ' · ' + when : '');
+  }
+
+  function buildServiceCard(svc, count, selectedName) {
+    var isSold = count === 0;
+    var isSel = selectedName === svc.name;
+    // 카드 안에 '가입 가이드' 버튼을 같이 두기 위해 카드는 div, 선택 영역은 안쪽 button
+    var card = el('div', 'svc-card' + (isSold ? ' soldout' : '') + (isSel ? ' active' : ''));
+    card.setAttribute('data-service', svc.name);
+    var main = el('button', 'svc-card-main');
+    main.type = 'button';
+    main.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+    main.setAttribute('aria-label', svc.name + (isSold ? ' (품절)' : ' 코드 받기'));
+    main.appendChild(el('span', 'svc-card-name', svc.name));
+    var meta = el('span', 'svc-card-meta');
+    if (isSold) {
+      meta.appendChild(el('span', 'pill pill-soldout', '품절'));
+    } else {
+      meta.appendChild(el('span', 'pill pill-count', String(count)));
+      meta.appendChild(el('span', 'pill-caption', '남은 코드'));
+    }
+    main.appendChild(meta);
+    var ss = serviceSuccessSummary(svc.name);
+    var succEl = el('span', 'svc-card-success' + (ss.total > 0 ? ' has' : ''), successSummaryText(ss.total, ss.last));
+    succEl.setAttribute('aria-label', ss.total > 0 ? ('작동 확인 ' + ss.total + '건') : '작동 확인 전');
+    main.appendChild(succEl);
+    card.appendChild(main);
+    var guideBtn = el('button', 'svc-card-guide', '가입 가이드');
+    guideBtn.type = 'button';
+    guideBtn.setAttribute('data-guide-service', svc.name);
+    guideBtn.setAttribute('aria-label', svc.name + ' 가입 가이드 보기');
+    guideBtn.addEventListener('click', function (ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      openGuide(svc.name, state.tab);
+    });
+    card.appendChild(guideBtn);
+    card.addEventListener('click', function () { selectService(svc.name); });
+    return card;
+  }
+
+  function renderServiceGrid(counts, selected) {
+    if (!hub.svcGrid) return;
+    hub.svcGrid.replaceChildren();
+    var onlyAvail = state.gridFilter === 'avail';
+    var shown = 0;
+    for (var i = 0; i < state.services.length; i++) {
+      var svc = state.services[i];
+      var c = counts[svc.name] || 0;
+      if (onlyAvail && c < 1) continue;
+      hub.svcGrid.appendChild(buildServiceCard(svc, c, selected));
+      shown++;
+    }
+    if (!shown) {
+      var msg = '서비스 목록을 불러오는 중이에요.';
+      if (state.servicesLoaded) msg = onlyAvail ? '바로 받기 가능한 서비스가 없어요.' : '표시할 서비스가 없어요.';
+      hub.svcGrid.appendChild(el('p', 'field-help grid-empty', msg));
+    }
+  }
+
+  function renderChipCounts(counts) {
+    var avail = 0;
+    for (var i = 0; i < state.services.length; i++) {
+      if ((counts[state.services[i].name] || 0) > 0) avail++;
+    }
+    if (hub.chipAllCount) hub.chipAllCount.textContent = String(state.services.length);
+    if (hub.chipAvailCount) hub.chipAvailCount.textContent = String(avail);
+  }
+
+  function applyChipState() {
+    var onlyAvail = state.gridFilter === 'avail';
+    if (hub.chipAll) {
+      if (onlyAvail) hub.chipAll.classList.remove('active'); else hub.chipAll.classList.add('active');
+      hub.chipAll.setAttribute('aria-pressed', onlyAvail ? 'false' : 'true');
+    }
+    if (hub.chipAvail) {
+      if (onlyAvail) hub.chipAvail.classList.add('active'); else hub.chipAvail.classList.remove('active');
+      hub.chipAvail.setAttribute('aria-pressed', onlyAvail ? 'true' : 'false');
+    }
+  }
+
+  function renderHubStats() {
+    var s = hubStats();
+    if (hub.statAvailable) hub.statAvailable.textContent = String(s.available);
+    if (hub.statCheck) hub.statCheck.textContent = String(s.check);
+    if (hub.statTotal) hub.statTotal.textContent = String(s.total);
+    if (hub.statServices) hub.statServices.textContent = String(s.services);
+  }
+
+  function renderRanking(counts) {
+    if (!hub.rankList) return;
+    hub.rankList.replaceChildren();
+    var arr = rankedServices(counts);
+    if (!arr.length) {
+      hub.rankList.appendChild(el('p', 'field-help', '아직 순위를 보여 드릴 코드가 없어요. 목록에 코드가 보이면 여기에 순서대로 나타나요.'));
+      return;
+    }
+    for (var i = 0; i < arr.length && i < 5; i++) {
+      var row = el('div', 'rank-row');
+      row.appendChild(el('span', 'rank-num', String(i + 1)));
+      row.appendChild(el('span', 'rank-name', arr[i].name));
+      row.appendChild(el('span', 'pill pill-count', String(arr[i].count)));
+      hub.rankList.appendChild(row);
+    }
+  }
+
+  function renderBigClaim() {
+    var s = bigClaimSummary();
+    if (hub.bigClaimSvc) hub.bigClaimSvc.textContent = s.title;
+    if (hub.bigClaimCount) hub.bigClaimCount.textContent = s.sub;
+    if (hub.bigClaimBtn) {
+      hub.bigClaimBtn.textContent = s.btn;
+      hub.bigClaimBtn.disabled = !s.ready;
+      if (s.ready) hub.bigClaimBtn.removeAttribute('title');
+      else hub.bigClaimBtn.setAttribute('title', s.blockedReason);
+      hub.bigClaimBtn.className = 'btn primary big-claim-btn' + (s.ready ? '' : ' is-off');
+    }
+    if (hub.bigClaimGuideBtn) {
+      // 서비스를 고른 뒤에만 작은 '가입 가이드 보기' 버튼을 보여 줌
+      hub.bigClaimGuideBtn.hidden = !s.service;
+      hub.bigClaimGuideBtn.setAttribute('aria-label', s.service ? (s.service + ' 가입 가이드 보기') : '가입 가이드 보기');
+    }
+  }
+
+  function renderCompare(counts) {
+    if (!hub.compareList) return;
+    hub.compareList.replaceChildren();
+    if (!state.services.length) {
+      hub.compareList.appendChild(el('p', 'field-help', state.servicesLoaded ? '비교할 서비스가 없어요.' : '서비스 목록을 불러오는 중이에요.'));
+      return;
+    }
+    for (var i = 0; i < state.services.length; i++) {
+      var svc = state.services[i];
+      var g = serviceGuideFor(svc.name);
+      var c = counts[svc.name] || 0;
+      var row = el('div', 'compare-row');
+      row.setAttribute('data-service', svc.name);
+      var top = el('div', 'compare-top');
+      top.appendChild(el('span', 'compare-name', svc.name));
+      top.appendChild(el('span', c > 0 ? 'pill pill-count' : 'pill pill-soldout', c > 0 ? ('남은 코드 ' + c + '개') : '품절'));
+      row.appendChild(top);
+      row.appendChild(el('p', 'compare-line', g.line));
+      row.appendChild(el('p', 'compare-meta', '초대 방식 · ' + g.invite));
+      row.appendChild(el('p', 'compare-meta', '지원 기기 · 지원 기기 미확인 (모두 표시)'));
+      var guideBtn = el('button', 'btn ghost small compare-guide-btn', '가이드');
+      guideBtn.type = 'button';
+      guideBtn.setAttribute('data-guide-service', svc.name);
+      guideBtn.setAttribute('aria-label', svc.name + ' 가입 가이드 보기');
+      (function (serviceName) {
+        guideBtn.addEventListener('click', function () { openGuide(serviceName, state.tab); });
+      })(svc.name);
+      row.appendChild(guideBtn);
+      hub.compareList.appendChild(row);
+    }
+  }
+
+  function renderPhoneNote() {
+    if (!hub.phoneNote) return;
+    var p = state.phone || 'all';
+    if (p === 'iphone') hub.phoneNote.textContent = '아이폰 지원 여부는 공식 확인 전이에요. 지원 기기 정보가 확인되지 않아 모든 서비스를 ‘지원 기기 미확인 · 모두 표시’로 보여 드려요.';
+    else if (p === 'android') hub.phoneNote.textContent = '안드로이드 지원 여부는 공식 확인 전이에요. 지원 기기 정보가 확인되지 않아 모든 서비스를 ‘지원 기기 미확인 · 모두 표시’로 보여 드려요.';
+    else hub.phoneNote.textContent = '폰 종류와 관계없이 모든 서비스를 보여 드려요. 공식 지원 기기 정보는 아직 확인 전이라 각 서비스에 ‘지원 기기 미확인 · 모두 표시’로 적었어요.';
+  }
+
+  /* ---------- 서비스별 가입 가이드 화면 (#panelGuide · SPA 내부 전환) ---------- */
+  /* - Apps Script 단일 index.html 안에서만 전환: 별도 URL·광고 스크립트·SEO 인덱싱 불가(iframe 구조)
+     - 추후 무료 HTTPS 정적 사이트로 전환하면 같은 내용을 /guide/{slug} URL로 분리하고
+       #guideAdSlot 자리에 와플 파트너 광고를 넣는 것을 권장 (지금은 hidden · 스크립트 0건)
+     - 무료 여부·혜택 수치·활용 팁 등 공식 확인 전 내용은 지어내지 않고 '공식 안내 확인 전'으로 표기 */
+  var GUIDE_LAST_UPDATED = '2026년 12월 24일';
+  var GUIDE_TOC = [
+    ['tocChipWhat', 'guideSecWhat'],
+    ['tocChipFree', 'guideSecFree'],
+    ['tocChipOrder', 'guideSecOrder'],
+    ['tocChipTips', 'guideSecTips'],
+    ['tocChipBenefit', 'guideSecBenefit'],
+    ['tocChipCheck', 'guideSecCheck'],
+    ['tocChipFaq', 'guideSecFaq']
+  ];
+  var GUIDE_DISCLOSURE_1 = '운영자가 올린 초대코드로 가입이 이어지면 운영자도 서비스 혜택을 받을 수 있습니다.';
+  var GUIDE_DISCLOSURE_2 = '마지막 수정 ' + GUIDE_LAST_UPDATED + ' · 서비스 정책이 바뀌면 갱신해요.';
+
+  function renderGuide() {
+    var name = state.guideService || '';
+    if (!name || !hub.panelGuide) return;
+    var g = serviceGuideFor(name);
+    if (hub.guideCrumbSvc) hub.guideCrumbSvc.textContent = name;
+    if (hub.guidePageTitle) hub.guidePageTitle.textContent = name + ' 초대코드, 들어가는 방법';
+    if (hub.guidePageSub) hub.guidePageSub.textContent = name + ' · 초대코드로 가입하는 방법 안내';
+    if (hub.guidePageIntro) hub.guidePageIntro.textContent = g.line;
+    if (hub.guideDisclosure1) hub.guideDisclosure1.textContent = GUIDE_DISCLOSURE_1;
+    if (hub.guideDisclosure2) hub.guideDisclosure2.textContent = GUIDE_DISCLOSURE_2;
+    if (hub.guideCtaBtn) hub.guideCtaBtn.textContent = '지금 ' + name + ' 코드 받기 →';
+    if (hub.guideWhatLine) hub.guideWhatLine.textContent = g.line;
+    if (hub.guideWhatInvite) hub.guideWhatInvite.textContent = '초대 방식 · ' + g.invite;
+    if (hub.guideFreeText) {
+      hub.guideFreeText.textContent = '무료 제공 여부와 무료 한도는 공식 안내 확인 전이에요. 가입 전에 서비스 공식 요금 안내를 확인해 주세요.';
+    }
+    if (hub.guideOrderNote) hub.guideOrderNote.textContent = '초대 방식 · ' + g.invite;
+    if (hub.guideTipsText) {
+      hub.guideTipsText.textContent = '서비스별 실제 활용 팁은 공식 안내 확인 전이에요. 확인되지 않은 팁은 지어내지 않고, 공식 안내를 확인하는 대로 이 자리에 정리할게요.';
+    }
+    if (hub.guideBenefitText) {
+      hub.guideBenefitText.textContent = '서비스마다 초대 혜택이 다르거나 없을 수 있어요. 혜택 내용과 수치는 공식 안내 확인 전이에요.';
+    }
+    // 광고 자리(#guideAdSlot)는 지금은 항상 hidden — 실제 광고 스크립트를 넣지 않음
+    if (hub.guideAdSlot) hub.guideAdSlot.hidden = true;
+  }
+
+  function scrollGuideTo(targetId) {
+    // scrollIntoView를 못 쓰는 구형 브라우저에서는 이동을 건너뜀
+    if (typeof document === 'undefined' || !document || typeof document.getElementById !== 'function') return;
+    var target = document.getElementById(targetId);
+    if (!target || typeof target.scrollIntoView !== 'function') return;
+    try {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      try { target.scrollIntoView(); } catch (e2) { /* 이동 생략 */ }
+    }
+  }
+
+  function openGuide(name, fromTab) {
+    if (!name) return;
+    state.guideReturnTab = (fromTab === 'mine') ? 'mine' : (fromTab || state.tab || 'receive');
+    state.guideService = name;
+    renderGuide();
+    applyTabState();
+    if (hub.panelGuide && typeof hub.panelGuide.scrollIntoView === 'function') {
+      try { hub.panelGuide.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) { /* 구형 브라우저 */ }
+    }
+  }
+
+  function closeGuide() {
+    var back = state.guideReturnTab === 'mine' ? 'mine' : 'receive';
+    state.guideService = '';
+    state.tab = back;
+    render();
+  }
+
+  function openHubFromGuide() {
+    state.guideReturnTab = 'receive';
+    closeGuide();
+  }
+
+  /* 큰 CTA: 코드 받기 탭으로 이동 + 해당 서비스 선택 + 큰 받기 카드로 스크롤 */
+  function onGuideCta() {
+    var name = state.guideService || '';
+    if (!name) return;
+    state.guideService = '';
+    state.tab = 'receive';
+    state.gridFilter = 'all';
+    state.filter = serviceExists(name) ? name : '';
+    if (hub.svcFilterSel) hub.svcFilterSel.value = state.filter;
+    render();
+    if (state.filter && hub.bigClaim && typeof hub.bigClaim.scrollIntoView === 'function') {
+      try { hub.bigClaim.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 구형 브라우저 */ }
+    }
+  }
+
+  function applyTabState() {
+    var guideOpen = !!state.guideService;
+    var mine = state.tab === 'mine';
+    if (hub.bigTabs) hub.bigTabs.hidden = guideOpen;
+    if (hub.panelReceive) hub.panelReceive.hidden = guideOpen || mine;
+    if (hub.panelMine) hub.panelMine.hidden = guideOpen || !mine;
+    if (hub.panelGuide) hub.panelGuide.hidden = !guideOpen;
+    if (hub.tabReceive) {
+      if (mine) hub.tabReceive.classList.remove('active'); else hub.tabReceive.classList.add('active');
+      hub.tabReceive.setAttribute('aria-selected', mine ? 'false' : 'true');
+    }
+    if (hub.tabMine) {
+      if (mine) hub.tabMine.classList.add('active'); else hub.tabMine.classList.remove('active');
+      hub.tabMine.setAttribute('aria-selected', mine ? 'true' : 'false');
+    }
+  }
+
+  function applySubTabState() {
+    var st = state.subTab || 'compare';
+    var pairs = [
+      ['compare', hub.subTabCompare, hub.comparePanel],
+      ['how', hub.subTabHow, hub.howPanel],
+      ['faq', hub.subTabFaq, hub.faqPanel]
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      var on = pairs[i][0] === st;
+      if (pairs[i][2]) pairs[i][2].hidden = !on;
+      if (pairs[i][1]) {
+        if (on) pairs[i][1].classList.add('active'); else pairs[i][1].classList.remove('active');
+        pairs[i][1].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    }
+  }
+
+  function applyPhoneState() {
+    var p = state.phone || 'all';
+    var pairs = [
+      ['iphone', hub.phoneIphone],
+      ['android', hub.phoneAndroid],
+      ['all', hub.phoneAll]
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i][1]) continue;
+      var on = pairs[i][0] === p;
+      if (on) pairs[i][1].classList.add('active'); else pairs[i][1].classList.remove('active');
+      pairs[i][1].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function renderHub() {
+    var counts = serviceCounts();
+    var selected = state.filter || '';
+    // 12차: 첫 화면에는 서비스 카드 + 남은 개수만 보이고, 서비스를 고른 뒤에만 받은 코드 영역을 보여 줌
+    if (hub.codePanel) hub.codePanel.hidden = !selected;
+    renderServiceGrid(counts, selected);
+    renderChipCounts(counts);
+    applyChipState();
+    renderHubStats();
+    renderRanking(counts);
+    renderBigClaim();
+    renderCompare(counts);
+    renderPhoneNote();
+    if (state.guideService) renderGuide();
+    applyTabState();
+    applySubTabState();
+    applyPhoneState();
+  }
+
+  /* 12차 카드 클릭 UX: 서비스 카드를 누르면 중간 단계 없이 바로 코드와 복사 버튼이 보이게 함 */
+  function scrollIntoViewSafely(target) {
+    if (!target || typeof target.scrollIntoView !== 'function') return;
+    try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { target.scrollIntoView(); } catch (e2) { /* 구형 브라우저 */ } }
+  }
+
+  function scrollToClaimedCard(id) {
+    var target = null;
+    try {
+      if (listEl && typeof listEl.querySelector === 'function') target = listEl.querySelector('[data-id="' + id + '"]');
+    } catch (e) { target = null; }
+    scrollIntoViewSafely(target || hub.bigClaim);
+  }
+
+  function selectService(name) {
+    state.filter = (state.filter === name) ? '' : name;
+    if (hub.svcFilterSel) hub.svcFilterSel.value = state.filter;
+    render();
+    if (!state.filter) return;
+    var summary = bigClaimSummary();
+    if (summary.ready && summary.firstId) {
+      // 카드를 누르면 그 서비스의 첫 번째 코드를 바로 받아 코드·복사 버튼을 표시
+      var claimDone = onClaim(summary.firstId, hub.bigClaimBtn, summary.btn);
+      if (claimDone && typeof claimDone.then === 'function') {
+        claimDone.then(function () {
+          if (state.revealed[summary.firstId]) scrollToClaimedCard(summary.firstId);
+        });
+      }
+    } else {
+      // 품절 등 코드가 없는 경우: 명확한 빈 상태 안내가 있는 카드로 이동
+      scrollIntoViewSafely(hub.bigClaim);
+    }
+  }
+
+  function wireHubControls() {
+    function onClick(node, fn) { if (node) node.addEventListener('click', fn); }
+    onClick(hub.tabReceive, function () { state.tab = 'receive'; renderHub(); });
+    onClick(hub.tabMine, function () { state.tab = 'mine'; renderHub(); });
+    onClick(hub.chipAll, function () { state.gridFilter = 'all'; renderHub(); });
+    onClick(hub.chipAvail, function () { state.gridFilter = 'avail'; renderHub(); });
+    onClick(hub.subTabCompare, function () { state.subTab = 'compare'; renderHub(); });
+    onClick(hub.subTabHow, function () { state.subTab = 'how'; renderHub(); });
+    onClick(hub.subTabFaq, function () { state.subTab = 'faq'; renderHub(); });
+    onClick(hub.phoneAll, function () { state.phone = 'all'; renderHub(); });
+    onClick(hub.phoneIphone, function () { state.phone = 'iphone'; renderHub(); });
+    onClick(hub.phoneAndroid, function () { state.phone = 'android'; renderHub(); });
+    onClick(hub.bigClaimBtn, function () { onBigClaim(); });
+    onClick(hub.bigClaimGuideBtn, function () { if (state.filter) openGuide(state.filter, state.tab); });
+    onClick(hub.guideBackBtn, function () { closeGuide(); });
+    onClick(hub.guideCrumbHub, function () { openHubFromGuide(); });
+    onClick(hub.guideCtaBtn, function () { onGuideCta(); });
+    for (var gi = 0; gi < GUIDE_TOC.length; gi++) {
+      (function (pair) {
+        var chip = uiEl(pair[0]);
+        if (chip) chip.addEventListener('click', function () { scrollGuideTo(pair[1]); });
+      })(GUIDE_TOC[gi]);
+    }
+  }
+
+  function render() {
+    var items = filteredItems();
+    listEl.replaceChildren();
+    reportNodes = {}; // 다시 그린 카드의 버튼·안내 요소 참조를 새로 잡음
+    for (var i = 0; i < items.length; i++) {
+      listEl.appendChild(buildCard(items[i]));
+    }
+    // 코드가 없을 때도 복사 자리(#listEmpty 안의 코드 상자)는 그대로 두고 안내 문구만 보여 줌
+    emptyEl.hidden = items.length > 0;
+    filterCountEl.hidden = !state.filter;
+    filterCountEl.textContent = state.filter ? (state.filter + ' · ' + items.length + '개') : '';
+    renderHub();
+  }
+
+  function metaRow(dl, label, value) {
+    dl.appendChild(el('dt', null, label));
+    dl.appendChild(el('dd', null, value));
+  }
+
+  /* ---------- 안 됨 신고 버튼 상태 (코드를 복사하고 5초 지나면 활성화) ---------- */
+
+  var REPORT_DELAY_MS = 5000; // 복사한 뒤 이 시간(ms)이 지나야 '안 됨 신고'가 열림
+  var reportTimers = {}; // id -> setTimeout 핸들 (카드당 타이머는 하나만 유지)
+  var reportNodes = {};  // id -> { btn, hint } (카운트다운 중인 카드의 현재 버튼·안내 요소)
+
+  function reportRemainingSec(id) {
+    var until = state.reportUnlockAt[id];
+    if (!until) return 0;
+    return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+  }
+
+  function isReportUnlocked(id) {
+    return !!state.copied[id] && !state.noCode[id] && !state.reported[id] && reportRemainingSec(id) === 0;
+  }
+
+  function reportBlockedMessage(id) {
+    if (state.reported[id]) return '이미 신고한 코드예요.';
+    if (state.noCode[id]) return '지금은 코드가 없어 신고할 수 없어요.';
+    if (!state.copied[id]) return '코드를 복사한 뒤 신고할 수 있어요.';
+    var waitSec = reportRemainingSec(id);
+    if (waitSec > 0) return waitSec + '초 뒤 신고할 수 있어요.';
+    return '';
+  }
+
+  function applyReportButton(btn, id) {
+    var unlocked = isReportUnlocked(id) && !state.busy['report:' + id];
+    btn.disabled = !unlocked;
+    var blockedMsg = reportBlockedMessage(id);
+    if (blockedMsg) btn.setAttribute('title', blockedMsg);
+    else btn.removeAttribute('title');
+  }
+
+  function clearReportTimer(id) {
+    if (reportTimers[id]) {
+      clearTimeout(reportTimers[id]);
+      delete reportTimers[id];
+    }
+  }
+
+  function refreshReportCard(id) {
+    var nodes = reportNodes[id];
+    if (!nodes) return;
+    applyReportButton(nodes.btn, id);
+    if (nodes.hint) nodes.hint.textContent = reportBlockedMessage(id);
+  }
+
+  function tickReportUnlock(id) {
+    clearReportTimer(id);
+    if (!state.copied[id] || state.noCode[id] || state.reported[id]) return;
+    if (reportRemainingSec(id) <= 0) {
+      // 5초가 다 지나면 남은 초 안내를 지우고 버튼을 바로 활성화
+      render();
+      return;
+    }
+    refreshReportCard(id);
+    reportTimers[id] = setTimeout(function () { tickReportUnlock(id); }, 1000);
+  }
+
+  function scheduleReportUnlock(id) {
+    // 복사(또는 수동 확인)한 시점부터 5초 뒤에 열리도록 예약. 다시 복사해도 타이머는 하나만 유지.
+    clearReportTimer(id);
+    state.reportUnlockAt[id] = Date.now() + REPORT_DELAY_MS;
+    tickReportUnlock(id);
+  }
+
+  function buildCard(item) {
+    var card = el('article', 'card');
+    card.setAttribute('data-id', item.id);
+
+    var top = el('div', 'card-top');
+    top.appendChild(el('h3', 'svc', item.serviceName));
+    var isWarn = item.status === '확인필요';
+    var badge = el('span', 'badge ' + (isWarn ? 'warn' : 'ok'), (isWarn ? '▲ 확인필요' : '● 사용가능'));
+    badge.setAttribute('aria-label', '상태: ' + item.status);
+    top.appendChild(badge);
+    card.appendChild(top);
+
+    var dl = el('dl', 'meta');
+    metaRow(dl, '마지막 받기 시각', item.lastClaimedAt ? item.lastClaimedAt : '아직 받은 적 없음');
+    metaRow(dl, '신고 수', item.reportCount + '회');
+    metaRow(dl, '만료일', item.expiresAt || '-');
+    metaRow(dl, '작동 확인', (Number(item.successCount) || 0) + '건');
+    metaRow(dl, '마지막 작동 확인', formatSuccessTime(item.lastSuccessAt) || '아직 없음');
+    card.appendChild(dl);
+
+    var actions = el('div', 'actions');
+    var claimBtn = el('button', 'btn primary small', '코드 받기');
+    claimBtn.type = 'button';
+    claimBtn.addEventListener('click', function () { onClaim(item.id, claimBtn); });
+    var reportBtn = el('button', 'btn danger-outline small', '안 됨 신고');
+    reportBtn.type = 'button';
+    reportBtn.addEventListener('click', function () { onReport(item.id, reportBtn); });
+    applyReportButton(reportBtn, item.id);
+    actions.appendChild(claimBtn);
+    actions.appendChild(reportBtn);
+    card.appendChild(actions);
+
+    // 신고 버튼이 왜 회색인지 바로 보이도록 짧은 안내를 붙임 (복사 후 5초 카운트다운도 여기에 표시)
+    reportNodes[item.id] = { btn: reportBtn, hint: null };
+    var blockedMsg = reportBlockedMessage(item.id);
+    if (blockedMsg) {
+      var hintEl = el('p', 'report-hint', blockedMsg);
+      reportNodes[item.id].hint = hintEl;
+      card.appendChild(hintEl);
+    }
+
+    // 복사하는 자리는 카드마다 늘 유지하고, 상태에 따라 안에 내용만 바꿈
+    if (state.revealed[item.id]) {
+      card.appendChild(buildCodeBox(item, state.revealed[item.id]));
+    } else if (state.noCode[item.id]) {
+      card.appendChild(buildCodeEmptyBox('지금은 코드가 없어요'));
+    } else {
+      card.appendChild(buildCodeEmptyBox('코드 받기를 누르면 여기에 코드와 복사 버튼이 나타나요.'));
+    }
+
+    return card;
+  }
+
+  function buildCodeEmptyBox(message) {
+    var box = el('div', 'code-box code-box-empty');
+    box.setAttribute('data-slot', 'code-empty');
+    box.appendChild(el('p', 'code-empty', message));
+    return box;
+  }
+
+  function buildCodeBox(item, code) {
+    var box = el('div', 'code-box');
+    box.setAttribute('data-slot', 'code');
+    var line = el('div', 'code-line');
+    var codeEl = el('code', 'code-value', code);
+    var copyBtn = el('button', 'btn secondary small', '복사');
+    copyBtn.type = 'button';
+    copyBtn.addEventListener('click', function () {
+      copyText(code).then(function (ok) {
+        if (ok) {
+          delete state.copyFailed[item.id];
+          state.copied[item.id] = true;
+          scheduleReportUnlock(item.id);
+          toast('코드를 복사했어요. 5초 뒤 ‘안 됨 신고’를 누를 수 있어요.', 'success');
+          render();
+          return;
+        }
+        // 클립보드 API·자동 대체 복사가 모두 실패: 코드를 직접 복사한 뒤 확인할 수 있게 안내
+        state.copyFailed[item.id] = true;
+        toast('자동 복사가 안 됐어요. 코드를 길게 눌러 복사한 뒤 ‘복사했어요’를 눌러 주세요.', 'info');
+        render();
+      });
+    });
+    line.appendChild(codeEl);
+    line.appendChild(copyBtn);
+    box.appendChild(line);
+    box.appendChild(el('p', 'code-note', '길게 눌러 전체 선택할 수 있어요 · 이 화면에서만 보여요.'));
+    if (state.copyFailed[item.id] && !state.copied[item.id]) {
+      var manualLine = el('div', 'code-line manual-copy');
+      manualLine.appendChild(el('p', 'code-note', '자동 복사가 안 됐어요. 코드를 길게 눌러 복사한 뒤 눌러 주세요.'));
+      var manualBtn = el('button', 'btn ghost small', '복사했어요');
+      manualBtn.type = 'button';
+      manualBtn.addEventListener('click', function () {
+        delete state.copyFailed[item.id];
+        state.copied[item.id] = true;
+        scheduleReportUnlock(item.id);
+        toast('복사를 확인했어요. 5초 뒤 ‘안 됨 신고’를 누를 수 있어요.', 'success');
+        render();
+      });
+      manualLine.appendChild(manualBtn);
+      box.appendChild(manualLine);
+    }
+    // 13차: 복사한 뒤 한 번 탭하는 「됐어요」 작동 확인 버튼 (1탭 즉시 · 안 됨 신고의 5초 지연과 별개)
+    if (state.copied[item.id] && !state.noCode[item.id]) {
+      var verifyRow = el('div', 'verify-row');
+      var alreadyDone = !!(state.success && state.success[item.id]);
+      if (alreadyDone) {
+        verifyRow.appendChild(el('p', 'verify-done', '작동 확인을 남겼어요. 고마워요!'));
+      } else {
+        verifyRow.appendChild(el('p', 'verify-hint', '복사한 코드가 실제로 작동했나요? 됐다면 한 번만 눌러 주세요.'));
+        var okBtn = el('button', 'btn ok-outline small', '됐어요');
+        okBtn.type = 'button';
+        okBtn.setAttribute('aria-label', '이 코드가 작동했어요 (됐어요)');
+        okBtn.disabled = !!state.busy['success:' + item.id];
+        okBtn.addEventListener('click', function () { onSuccess(item.id, okBtn); });
+        verifyRow.appendChild(okBtn);
+      }
+      box.appendChild(verifyRow);
+    }
+    return box;
+  }
+
+  /* ---------- 동작 ---------- */
+
+  function onClaim(id, btn, restoreLabel) {
+    var busyKey = 'claim:' + id;
+    if (state.busy[busyKey]) return;
+    state.busy[busyKey] = true;
+    btn.disabled = true;
+    btn.textContent = '받는 중…';
+
+    return rpcClaim(id, getToken()).then(function (res) {
+      if (!res || !res.ok) {
+        var reason = res && res.code;
+        if (reason === 'HIDDEN' || reason === 'EXPIRED' || reason === 'NOT_FOUND' || reason === 'UNAVAILABLE') {
+          delete state.revealed[id];
+          delete state.copied[id];
+          delete state.copyFailed[id];
+          clearReportTimer(id);
+          delete state.reportUnlockAt[id];
+          state.noCode[id] = true;
+          if (state.success) delete state.success[id];
+          render();
+          loadList(true);
+        }
+        toast((res && res.message) || '코드를 받지 못했어요.', 'error');
+        return;
+      }
+      delete state.noCode[id];
+      state.revealed[id] = res.code;
+      for (var i = 0; i < state.items.length; i++) {
+        if (state.items[i].id === id) {
+          state.items[i].lastClaimedAt = res.lastClaimedAt;
+          break;
+        }
+      }
+      render();
+      copyText(res.code).then(function (ok) {
+        if (ok) toast('코드를 받았어요. 아래 ‘복사’ 버튼을 누르면 5초 뒤 ‘안 됨 신고’를 누를 수 있어요.', 'success');
+        else toast('코드를 받았어요. 아래 ‘복사’ 버튼을 누른 뒤 ‘안 됨 신고’를 누를 수 있어요(복사 후 5초 뒤).', 'info');
+      });
+    }).catch(function () {
+      toast('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+    }).finally(function () {
+      state.busy[busyKey] = false;
+      btn.disabled = false;
+      btn.textContent = restoreLabel || '코드 받기';
+    });
+  }
+
+  function onReport(id, btn) {
+    if (!isReportUnlocked(id)) {
+      applyReportButton(btn, id);
+      var waitSec = reportRemainingSec(id);
+      if (state.copied[id] && !state.noCode[id] && !state.reported[id] && waitSec > 0) {
+        toast(waitSec + '초 뒤 신고할 수 있어요.', 'info');
+      }
+      return;
+    }
+    var busyKey = 'report:' + id;
+    if (state.busy[busyKey]) return;
+    state.busy[busyKey] = true;
+    btn.disabled = true;
+    btn.textContent = '신고 중…';
+
+    rpcReport(id, getToken()).then(function (res) {
+      if (res && res.ok) {
+        state.reported[id] = true;
+        clearReportTimer(id);
+        delete state.reportUnlockAt[id];
+        toast(res.message || '신고가 접수되었어요.', res.hidden ? 'info' : 'success');
+        loadList(true);
+      } else {
+        var reason = res && res.code;
+        if (reason === 'ALREADY_REPORTED') {
+          state.reported[id] = true;
+          clearReportTimer(id);
+          delete state.reportUnlockAt[id];
+        }
+        if (reason === 'ALREADY_HIDDEN' || reason === 'EXPIRED' || reason === 'NOT_FOUND') {
+          state.noCode[id] = true;
+          clearReportTimer(id);
+          delete state.reportUnlockAt[id];
+        }
+        toast((res && res.message) || '신고하지 못했어요.', 'error');
+        if (reason === 'ALREADY_HIDDEN' || reason === 'EXPIRED' || reason === 'NOT_FOUND') loadList(true);
+      }
+    }).catch(function () {
+      toast('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+    }).finally(function () {
+      state.busy[busyKey] = false;
+      btn.textContent = '안 됨 신고';
+      if (state.reported[id] || state.noCode[id] || !state.copied[id]) render();
+      else applyReportButton(btn, id);
+    });
+  }
+
+  /* 13차: 「됐어요」 1탭 작동 확인 — 복사한 코드가 실제로 잘 됐을 때만, 토큰당 1회 집계 */
+  function onSuccess(id, btn) {
+    var busyKey = 'success:' + id;
+    if (state.busy[busyKey]) return;
+    if (!state.copied[id]) {
+      toast('코드를 복사한 뒤 확인할 수 있어요.', 'info');
+      return;
+    }
+    if (state.success && state.success[id]) return;
+    state.busy[busyKey] = true;
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+
+    return rpcSuccess(id, getToken()).then(function (res) {
+      if (res && res.ok) {
+        if (!state.success) state.success = {};
+        state.success[id] = true;
+        for (var i = 0; i < state.items.length; i++) {
+          if (state.items[i].id === id) {
+            state.items[i].successCount = res.successCount;
+            state.items[i].lastSuccessAt = res.lastSuccessAt;
+            break;
+          }
+        }
+        toast(res.message || '작동 확인을 남겼어요. 고마워요!', 'success');
+        render();
+      } else {
+        var reason = res && res.code;
+        if (reason === 'ALREADY_CONFIRMED') {
+          if (!state.success) state.success = {};
+          state.success[id] = true;
+          for (var j = 0; j < state.items.length; j++) {
+            if (state.items[j].id === id) {
+              if (typeof res.successCount === 'number') state.items[j].successCount = res.successCount;
+              if (res.lastSuccessAt) state.items[j].lastSuccessAt = res.lastSuccessAt;
+              break;
+            }
+          }
+        }
+        if (reason === 'HIDDEN' || reason === 'EXPIRED' || reason === 'NOT_FOUND') {
+          state.noCode[id] = true;
+          loadList(true);
+        }
+        toast((res && res.message) || '작동 확인을 남기지 못했어요.', reason === 'ALREADY_CONFIRMED' ? 'info' : 'error');
+        render();
+      }
+    }).catch(function () {
+      toast('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+      if (btn) { btn.disabled = false; btn.textContent = '됐어요'; }
+    }).finally(function () {
+      state.busy[busyKey] = false;
+    });
+  }
+
+  /* 큰 받기 카드의 [서비스명] 코드 받기 버튼 → 그 서비스의 첫 번째 코드로 기존 onClaim 흐름 실행 */
+  function onBigClaim() {
+    var s = bigClaimSummary();
+    if (!s.ready || !s.firstId) {
+      toast(s.blockedReason || '서비스를 먼저 골라 주세요.', 'info');
+      return;
+    }
+    onClaim(s.firstId, hub.bigClaimBtn, s.btn);
+  }
+
+  function loadList(quiet) {
+    if (state.loading) return Promise.resolve();
+    state.loading = true;
+    refreshBtn.disabled = true;
+    if (!quiet) listEl.classList.add('loading');
+
+    return rpcGetList().then(function (res) {
+      if (!res || !res.ok) {
+        toast((res && res.message) || '목록을 불러오지 못했어요.', 'error');
+        return;
+      }
+      state.items = res.items || [];
+      render();
+    }).catch(function () {
+      toast('목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+    }).finally(function () {
+      state.loading = false;
+      refreshBtn.disabled = false;
+      listEl.classList.remove('loading');
+    });
+  }
+
+  /* ---------- 입력 검증 (서버 규칙과 같은 기준) ---------- */
+
+  function decodeDeep(text) {
+    var out = String(text);
+    for (var i = 0; i < 3; i++) {
+      try {
+        var d = decodeURIComponent(out);
+        if (d === out) break;
+        out = d;
+      } catch (e) { break; }
+    }
+    return out;
+  }
+
+  function hasBlocked(text) {
+    var variants = [String(text), decodeDeep(text)];
+    for (var i = 0; i < variants.length; i++) {
+      var v = variants[i].toLowerCase().replace(/[\u200B-\u200D\uFEFF\u0000-\u001F\u007F]/g, '').replace(/\s+/g, '');
+      if (/https?:\/\//.test(v) || /:\/\//.test(v)) return true;
+      if (/javascript:/.test(v) || /vbscript:/.test(v) || /data:/.test(v)) return true;
+      if (/<\s*\/?\s*script/.test(v) || /<[^>]*>/.test(v) || /[<>]/.test(v)) return true;
+      if (/&#x?[0-9a-f]+;?/.test(v)) return true;
+      if (/(onerror|onload|onclick|onmouseover)\s*=/.test(v)) return true;
+      if (/www\./.test(v)) return true;
+      if (/([a-z0-9-]+\.)+(com|net|org|co|kr|io|ly|me|app|link|gg|be|gl|xyz|info|shop|site|online|dev)\b/.test(v)) return true;
+    }
+    return false;
+  }
+
+  /* 서비스는 자유 입력 없이 '서비스목록' 정본에서만 고름 (서버 규칙과 같은 기준) */
+  function checkServiceSelection(raw) {
+    var value = String(raw || '').trim();
+    if (!state.servicesLoaded) return { ok: false, message: '서비스 목록을 불러오지 못했어요. 새로고침을 눌러 주세요.' };
+    if (!state.services.length) return { ok: false, message: '등록할 수 있는 서비스가 없어요. 시트 서비스목록의 활성 열을 확인해 주세요.' };
+    if (!value) return { ok: false, message: '서비스를 선택해 주세요.' };
+    if (!serviceExists(value)) return { ok: false, message: '서비스 목록에서 서비스를 선택해 주세요.' };
+    return { ok: true, value: value };
+  }
+
+  function checkCode(raw) {
+    var s = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+    if (!s) return { ok: false, message: '코드를 입력해 주세요.' };
+    if (hasBlocked(s)) return { ok: false, message: '링크·HTML·스크립트는 코드로 등록할 수 없어요.' };
+    if (s.length < 3 || s.length > 80) return { ok: false, message: '코드는 3~80자로 입력해 주세요.' };
+    if (!/^[A-Za-z0-9][A-Za-z0-9 \-_]*$/.test(s)) return { ok: false, message: '영문·숫자·공백·하이픈(-)·밑줄(_)만 쓸 수 있어요.' };
+    var normalized = s.replace(/[\s\-]+/g, '').toUpperCase();
+    if (normalized.length < 3 || normalized.length > 64) return { ok: false, message: '코드는 공백·하이픈을 빼도 3~64자여야 해요.' };
+    return { ok: true, value: s };
+  }
+
+  function setFieldError(input, errEl, message) {
+    if (message) {
+      input.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
+      errEl.textContent = message;
+      errEl.hidden = false;
+    } else {
+      input.classList.remove('invalid');
+      input.removeAttribute('aria-invalid');
+      errEl.textContent = '';
+      errEl.hidden = true;
+    }
+  }
+
+  /* ---------- 등록 ---------- */
+
+  svcInput.addEventListener('change', function () {
+    var r = checkServiceSelection(svcInput.value);
+    setFieldError(svcInput, svcErr, svcInput.value ? (r.ok ? '' : r.message) : '');
+    applyCodeHint(svcInput.value, codeInput, codeHelpEl);
+  });
+  repSvcInput.addEventListener('change', function () {
+    if (repSvcInput.value) { repErr.textContent = ''; repErr.hidden = true; }
+    applyCodeHint(repSvcInput.value, repCodeInput, repCodeHelpEl);
+  });
+  svcFilterSelect.addEventListener('change', function () {
+    state.filter = svcFilterSelect.value;
+    render();
+  });
+  codeInput.addEventListener('input', function () {
+    var r = checkCode(codeInput.value);
+    setFieldError(codeInput, codeErr, codeInput.value.trim() ? (r.ok ? '' : r.message) : '');
+  });
+
+  regForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (state.busy.register) return;
+
+    regErr.hidden = true;
+    var svcCheck = checkServiceSelection(svcInput.value);
+    var codeCheck = checkCode(codeInput.value);
+    setFieldError(svcInput, svcErr, svcCheck.ok ? '' : svcCheck.message);
+    setFieldError(codeInput, codeErr, codeCheck.ok ? '' : codeCheck.message);
+    if (!svcCheck.ok || !codeCheck.ok) {
+      if (!svcCheck.ok) svcInput.focus();
+      else codeInput.focus();
+      return;
+    }
+
+    state.busy.register = true;
+    regBtn.disabled = true;
+    regBtn.textContent = '등록 중…';
+
+    rpcRegister(svcCheck.value, codeCheck.value, getToken()).then(function (res) {
+      if (!res || !res.ok) {
+        regErr.textContent = (res && res.message) || '등록하지 못했어요.';
+        regErr.hidden = false;
+        toast(regErr.textContent, 'error');
+        return;
+      }
+      regForm.reset();
+      applyCodeHint(svcInput.value, codeInput, codeHelpEl);
+      setFieldError(svcInput, svcErr, '');
+      setFieldError(codeInput, codeErr, '');
+      if (state.filter && state.filter !== svcCheck.value) {
+        state.filter = '';
+        svcFilterSelect.value = '';
+      }
+      toast('초대코드가 등록되었어요.', 'success');
+      loadList(true);
+    }).catch(function () {
+      regErr.textContent = '서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      regErr.hidden = false;
+      toast(regErr.textContent, 'error');
+    }).finally(function () {
+      state.busy.register = false;
+      regBtn.disabled = false;
+      regBtn.textContent = '등록하기';
+    });
+  });
+
+  /* ---------- 교체 등록 ---------- */
+
+  repForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (state.busy.replace) return;
+    repErr.hidden = true;
+
+    var oldId = oldIdInput.value.trim();
+    var svcCheck = checkServiceSelection(repSvcInput.value);
+    var codeCheck = checkCode(repCodeInput.value);
+    var problem = '';
+    if (!/^[A-Za-z0-9_-]{2,40}$/.test(oldId)) problem = '기존 코드 ID를 정확히 입력해 주세요.';
+    else if (!svcCheck.ok) problem = svcCheck.message;
+    else if (!codeCheck.ok) problem = codeCheck.message;
+    if (problem) {
+      repErr.textContent = problem;
+      repErr.hidden = false;
+      return;
+    }
+
+    state.busy.replace = true;
+    repBtn.disabled = true;
+    repBtn.textContent = '교체 등록 중…';
+
+    rpcReplace(oldId, svcCheck.value, codeCheck.value, getToken()).then(function (res) {
+      if (!res || !res.ok) {
+        repErr.textContent = (res && res.message) || '교체 등록을 하지 못했어요.';
+        repErr.hidden = false;
+        toast(repErr.textContent, 'error');
+        return;
+      }
+      repForm.reset();
+      applyCodeHint(repSvcInput.value, repCodeInput, repCodeHelpEl);
+      toast(res.message || '새 코드가 새 행으로 추가되었어요.', 'success');
+      loadList(true);
+    }).catch(function () {
+      repErr.textContent = '서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      repErr.hidden = false;
+      toast(repErr.textContent, 'error');
+    }).finally(function () {
+      state.busy.replace = false;
+      repBtn.disabled = false;
+      repBtn.textContent = '교체 등록하기';
+    });
+  });
+
+  /* ---------- 문의·제보 (헤더 버튼 → 인앱 모달 → submitFeedback / lookupFeedback / replyFeedback) ---------- */
+  /* 11차: 개인정보 입력란 제거 · 서버가 발급한 무작위 6자리 조회키(혼동 문자 0·O·1·I 제외 32자 알파벳)를 완료 화면에서 1회만 표시 · '내 문의 확인' 탭에서 조회·추가 답변 */
+
+  var FEEDBACK_TYPES = ['불편·오류', '코드·서비스 요청', '개선 제안', '기타'];
+  var FEEDBACK_BODY_MIN = 10;
+  var FEEDBACK_BODY_MAX = 1000;
+  var FEEDBACK_REPLY_MIN = 2;
+  var FEEDBACK_REPLY_MAX = 500;
+  var FEEDBACK_KEY_LEN = 6;
+  var FEEDBACK_KEY_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var FEEDBACK_KEY_PATTERN = /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/;
+  var fbState = { tab: 'submit', lookupKey: '' };
+
+  function normalizeFeedbackKey(raw) {
+    return String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/[-\s]+/g, '').toUpperCase();
+  }
+
+  /* 서버(submitFeedback)와 같은 기준의 입력 검증 — 유형·내용 오류를 한 번에 보여 줌 (개인정보 입력 없음) */
+  function checkFeedback(type, body) {
+    var t = String(type || '').trim();
+    var typeMsg = FEEDBACK_TYPES.indexOf(t) < 0 ? '문의 유형을 선택해 주세요.' : '';
+    var b = String(body || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\r\n?/g, '\n').trim();
+    var bodyMsg = '';
+    if (!b) bodyMsg = '내용을 입력해 주세요.';
+    else if (b.length < FEEDBACK_BODY_MIN) bodyMsg = '내용을 10자 이상 입력해 주세요.';
+    else if (b.length > FEEDBACK_BODY_MAX) bodyMsg = '내용은 1,000자까지 입력할 수 있어요.';
+    var firstField = typeMsg ? 'type' : (bodyMsg ? 'body' : '');
+    return { ok: !firstField, firstField: firstField, type: t, body: b, typeMsg: typeMsg, bodyMsg: bodyMsg };
+  }
+
+  function checkLookupKey(raw) {
+    var k = normalizeFeedbackKey(raw);
+    if (!k) return { ok: false, message: '조회키를 입력해 주세요.', value: '' };
+    if (k.length !== FEEDBACK_KEY_LEN || !FEEDBACK_KEY_PATTERN.test(k)) {
+      return { ok: false, message: '조회키 형식이 올바르지 않아요. 문의 접수 때 받은 6자리 조회키를 그대로 입력해 주세요.', value: '' };
+    }
+    return { ok: true, message: '', value: k };
+  }
+
+  function checkFeedbackReply(raw) {
+    var s = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\r\n?/g, '\n').trim();
+    if (!s) return { ok: false, message: '추가로 남길 내용을 입력해 주세요.' };
+    if (s.length < FEEDBACK_REPLY_MIN) return { ok: false, message: '추가 내용을 2자 이상 입력해 주세요.' };
+    if (s.length > FEEDBACK_REPLY_MAX) return { ok: false, message: '추가 내용은 500자까지 입력할 수 있어요.' };
+    return { ok: true, message: '', value: s };
+  }
+
+  function clearFeedbackErrors() {
+    setFieldError(fb.type, fb.typeErr, '');
+    setFieldError(fb.body, fb.bodyErr, '');
+    if (fb.formErr) { fb.formErr.textContent = ''; fb.formErr.hidden = true; }
+  }
+
+  function clearLookupErrors() {
+    setFieldError(fb.keyInput, fb.keyErr, '');
+    setFieldError(fb.reply, fb.replyErr, '');
+    if (fb.lookupErr) { fb.lookupErr.textContent = ''; fb.lookupErr.hidden = true; }
+  }
+
+  function updateFeedbackCount() {
+    if (fb.bodyCount && fb.body) fb.bodyCount.textContent = String(String(fb.body.value || '').length);
+  }
+
+  function updateReplyCount() {
+    if (fb.replyCount && fb.reply) fb.replyCount.textContent = String(String(fb.reply.value || '').length);
+  }
+
+  function applyFbTabState() {
+    var lookup = fbState.tab === 'lookup';
+    if (fb.submitPanel) fb.submitPanel.hidden = lookup;
+    if (fb.lookupPanel) fb.lookupPanel.hidden = !lookup;
+    if (fb.tabSubmit) {
+      if (lookup) fb.tabSubmit.classList.remove('active'); else fb.tabSubmit.classList.add('active');
+      fb.tabSubmit.setAttribute('aria-selected', lookup ? 'false' : 'true');
+    }
+    if (fb.tabLookup) {
+      if (lookup) fb.tabLookup.classList.add('active'); else fb.tabLookup.classList.remove('active');
+      fb.tabLookup.setAttribute('aria-selected', lookup ? 'true' : 'false');
+    }
+  }
+
+  function setFbTab(tab) {
+    var lookup = tab === 'lookup';
+    fbState.tab = lookup ? 'lookup' : 'submit';
+    // 완료 화면의 1회용 조회키는 다른 탭으로 옮길 때 바로 지워 다시 보이지 않게 함
+    if (fb.donePanel && !fb.donePanel.hidden) {
+      if (fb.keyValue) fb.keyValue.textContent = '';
+      fb.donePanel.hidden = true;
+    }
+    applyFbTabState();
+  }
+
+  function clearShownLookupKey() {
+    if (fb.keyValue) fb.keyValue.textContent = '';
+    if (fb.donePanel) fb.donePanel.hidden = true;
+  }
+
+  function showFeedbackDone(res) {
+    if (fb.submitPanel) fb.submitPanel.hidden = true;
+    if (fb.lookupPanel) fb.lookupPanel.hidden = true;
+    if (fb.donePanel) fb.donePanel.hidden = false;
+    if (fb.keyValue) fb.keyValue.textContent = res.lookupKey || '';
+    if (fb.doneMeta) fb.doneMeta.textContent = '접수일시 ' + (res.receivedAt || '-') + ' · 유형 ' + (res.type || '-');
+    if (fb.tabSubmit) { fb.tabSubmit.classList.remove('active'); fb.tabSubmit.setAttribute('aria-selected', 'false'); }
+    if (fb.tabLookup) { fb.tabLookup.classList.remove('active'); fb.tabLookup.setAttribute('aria-selected', 'false'); }
+  }
+
+  function openFeedback() {
+    if (!fb.modal) return;
+    clearFeedbackErrors();
+    clearLookupErrors();
+    updateFeedbackCount();
+    updateReplyCount();
+    clearShownLookupKey();
+    fbState.tab = 'submit';
+    applyFbTabState();
+    fb.modal.hidden = false;
+    if (fb.body && typeof fb.body.focus === 'function') { try { fb.body.focus(); } catch (e) { /* 무시 */ } }
+  }
+
+  function closeFeedback() {
+    if (fb.modal) fb.modal.hidden = true;
+    clearShownLookupKey(); // 1회 표시 조회키 정리 — 다시 열어도 보이지 않음
+    fbState.tab = 'submit';
+    applyFbTabState();
+  }
+
+  function onFeedbackSubmit(ev) {
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    if (state.busy.feedback) return;
+    if (fb.formErr) { fb.formErr.textContent = ''; fb.formErr.hidden = true; }
+
+    var check = checkFeedback(fb.type.value, fb.body.value);
+    setFieldError(fb.type, fb.typeErr, check.typeMsg);
+    setFieldError(fb.body, fb.bodyErr, check.bodyMsg);
+    if (!check.ok) {
+      var target = check.firstField === 'type' ? fb.type : fb.body;
+      if (target && typeof target.focus === 'function') { try { target.focus(); } catch (e) { /* 무시 */ } }
+      return;
+    }
+
+    state.busy.feedback = true;
+    if (fb.submitBtn) { fb.submitBtn.disabled = true; fb.submitBtn.textContent = '보내는 중…'; }
+
+    rpcSubmitFeedback({
+      type: check.type,
+      body: check.body,
+      clientToken: getToken()
+    }).then(function (res) {
+      if (!res || !res.ok) {
+        var msg = (res && res.message) || '문의를 접수하지 못했어요.';
+        if (fb.formErr) { fb.formErr.textContent = msg; fb.formErr.hidden = false; }
+        toast(msg, 'error');
+        return;
+      }
+      if (fb.form && typeof fb.form.reset === 'function') fb.form.reset();
+      clearFeedbackErrors();
+      updateFeedbackCount();
+      showFeedbackDone(res);
+      toast(res.message || '문의가 접수되었어요.', 'success');
+    }).catch(function () {
+      var msg = '서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      if (fb.formErr) { fb.formErr.textContent = msg; fb.formErr.hidden = false; }
+      toast(msg, 'error');
+    }).finally(function () {
+      state.busy.feedback = false;
+      if (fb.submitBtn) { fb.submitBtn.disabled = false; fb.submitBtn.textContent = '보내기'; }
+    });
+  }
+
+  function onCopyLookupKey() {
+    var key = fb.keyValue ? String(fb.keyValue.textContent || '') : '';
+    if (!key) { toast('복사할 조회키가 없어요.', 'info'); return; }
+    copyText(key).then(function (ok) {
+      toast(ok ? '조회키를 복사했어요. 꼭 따로 저장해 주세요.' : '자동 복사가 안 됐어요. 조회키를 길게 눌러 복사해 주세요.', ok ? 'success' : 'info');
+    });
+  }
+
+  function renderLookupResult(res) {
+    if (fb.resAt) fb.resAt.textContent = res.receivedAt || '-';
+    if (fb.resType) fb.resType.textContent = res.type || '-';
+    if (fb.resStatus) fb.resStatus.textContent = res.status || '-';
+    if (fb.resBody) fb.resBody.textContent = res.body || '';
+    if (fb.resAnswer) fb.resAnswer.textContent = res.aiAnswer ? res.aiAnswer : '아직 등록된 AI 답변이 없어요.';
+    if (fb.resReplies) fb.resReplies.textContent = res.replies ? res.replies : '아직 남긴 추가 답변이 없어요.';
+    if (fb.lookupResult) fb.lookupResult.hidden = false;
+  }
+
+  function onLookup() {
+    if (state.busy.lookup) return;
+    clearLookupErrors();
+    var check = checkLookupKey(fb.keyInput ? fb.keyInput.value : '');
+    if (!check.ok) {
+      setFieldError(fb.keyInput, fb.keyErr, check.message);
+      if (fb.keyInput && typeof fb.keyInput.focus === 'function') { try { fb.keyInput.focus(); } catch (e) { /* 무시 */ } }
+      return;
+    }
+    state.busy.lookup = true;
+    // 소문자·공백·하이픈이 섞여 들어온 조회키는 정리된 6자리 대문자로 칸에 반영
+    if (fb.keyInput && fb.keyInput.value !== check.value) fb.keyInput.value = check.value;
+    if (fb.lookupBtn) { fb.lookupBtn.disabled = true; fb.lookupBtn.textContent = '찾는 중…'; }
+    rpcLookupFeedback({ lookupKey: check.value, clientToken: getToken() }).then(function (res) {
+      if (!res || !res.ok) {
+        var msg = (res && res.message) || '문의를 찾지 못했어요.';
+        if (fb.lookupErr) { fb.lookupErr.textContent = msg; fb.lookupErr.hidden = false; }
+        if (fb.lookupResult) fb.lookupResult.hidden = true;
+        toast(msg, 'error');
+        return;
+      }
+      fbState.lookupKey = check.value;
+      renderLookupResult(res);
+      toast('문의 내용을 찾았어요.', 'success');
+    }).catch(function () {
+      var msg = '서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      if (fb.lookupErr) { fb.lookupErr.textContent = msg; fb.lookupErr.hidden = false; }
+      toast(msg, 'error');
+    }).finally(function () {
+      state.busy.lookup = false;
+      if (fb.lookupBtn) { fb.lookupBtn.disabled = false; fb.lookupBtn.textContent = '내 문의 확인'; }
+    });
+  }
+
+  function onReply() {
+    if (state.busy.reply) return;
+    setFieldError(fb.reply, fb.replyErr, '');
+    if (!fbState.lookupKey) {
+      if (fb.replyErr) { fb.replyErr.textContent = '먼저 조회키로 내 문의를 확인해 주세요.'; fb.replyErr.hidden = false; }
+      return;
+    }
+    var check = checkFeedbackReply(fb.reply ? fb.reply.value : '');
+    if (!check.ok) {
+      setFieldError(fb.reply, fb.replyErr, check.message);
+      return;
+    }
+    state.busy.reply = true;
+    if (fb.replyBtn) { fb.replyBtn.disabled = true; fb.replyBtn.textContent = '보내는 중…'; }
+    rpcReplyFeedback({ lookupKey: fbState.lookupKey, message: check.value, clientToken: getToken() }).then(function (res) {
+      if (!res || !res.ok) {
+        var msg = (res && res.message) || '추가 답변을 남기지 못했어요.';
+        setFieldError(fb.reply, fb.replyErr, msg);
+        toast(msg, 'error');
+        return;
+      }
+      if (fb.reply) fb.reply.value = '';
+      updateReplyCount();
+      if (fb.resReplies) fb.resReplies.textContent = res.replies || '';
+      if (fb.resStatus && res.status) fb.resStatus.textContent = res.status;
+      toast(res.message || '추가 답변을 남겼어요.', 'success');
+    }).catch(function () {
+      var msg = '서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      setFieldError(fb.reply, fb.replyErr, msg);
+      toast(msg, 'error');
+    }).finally(function () {
+      state.busy.reply = false;
+      if (fb.replyBtn) { fb.replyBtn.disabled = false; fb.replyBtn.textContent = '추가 답변 보내기'; }
+    });
+  }
+
+  function wireFeedbackControls() {
+    if (fb.openBtn) fb.openBtn.addEventListener('click', openFeedback);
+    if (fb.closeBtn) fb.closeBtn.addEventListener('click', closeFeedback);
+    if (fb.modal) fb.modal.addEventListener('click', function (ev) { if (ev && ev.target === fb.modal) closeFeedback(); });
+    if (fb.form) fb.form.addEventListener('submit', onFeedbackSubmit);
+    if (fb.body) fb.body.addEventListener('input', updateFeedbackCount);
+    if (fb.tabSubmit) fb.tabSubmit.addEventListener('click', function () { setFbTab('submit'); });
+    if (fb.tabLookup) fb.tabLookup.addEventListener('click', function () { setFbTab('lookup'); });
+    if (fb.lookupBtn) fb.lookupBtn.addEventListener('click', onLookup);
+    if (fb.replyBtn) fb.replyBtn.addEventListener('click', onReply);
+    if (fb.keyCopyBtn) fb.keyCopyBtn.addEventListener('click', onCopyLookupKey);
+    if (fb.doneCloseBtn) fb.doneCloseBtn.addEventListener('click', closeFeedback);
+    if (fb.reply) fb.reply.addEventListener('input', updateReplyCount);
+    if (fb.keyInput) fb.keyInput.addEventListener('keydown', function (ev) { if (ev && ev.key === 'Enter') onLookup(); });
+    if (typeof document !== 'undefined' && document && typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Escape' && fb.modal && !fb.modal.hidden) closeFeedback();
+      });
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+
+  refreshBtn.addEventListener('click', function () { loadServices(); loadList(false); });
+
+  wireHubControls(); // 큰 탭·필터 칩·안내 소탭·폰 필터·큰 받기 버튼 연결
+  wireFeedbackControls(); // 문의·제보 헤더 버튼·모달 연결
+  getToken(); // 토큰이 없으면 지금 만들어 저장
+  loadServices(); // 서비스목록 정본을 먼저 받아 드롭다운·필터를 채움
+  loadList(true);
+})();
+</script>
+</body>
+</html>

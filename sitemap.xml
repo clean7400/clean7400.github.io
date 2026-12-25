@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AI 초대코드 허브 — 정적 배포용 sitemap.xml
+     GitHub Pages 사용자 사이트 주소(https://clean7400.github.io/) 기준입니다.
+     프로젝트 저장소(/저장소명/)로 올리면 <loc> 주소도 그 하위 경로에 맞춰 주세요.
+     나중에 서비스별 소개 페이지(/guide/pickle 등)를 만들면 <url>을 이어서 추가합니다. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://clean7400.github.io/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

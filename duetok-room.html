@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>듀엣톡</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+    color: #1f2328;
+    background: #ffffff;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #59636e; }
+  .link-btn { font: inherit; font-size: 13px; color: #0969da; background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+  .link-btn:disabled { color: #8c959f; cursor: default; text-decoration: none; }
+  section { margin-bottom: 16px; }
+  h2 { font-size: 14px; margin: 0 0 8px; color: #59636e; font-weight: 600; }
+  ul.msgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  li.msg { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 10px; padding: 9px 11px; }
+  .msg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 12.5px; color: #59636e; }
+  .msg-id { font-weight: 700; color: #1f2328; }
+  .msg-who { font-weight: 700; color: #1f2328; }
+  .msg-to { color: #0969da; }
+  .msg-ts { margin-left: auto; font-size: 12px; color: #6e7781; white-space: nowrap; }
+  .msg-text { white-space: pre-wrap; word-break: break-word; margin-top: 3px; font-size: 15px; }
+  .empty { color: #6e7781; font-size: 14px; padding: 8px 2px; }
+  form#sendForm { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #d8dee4; padding-top: 14px; }
+  label { font-size: 13px; font-weight: 600; color: #59636e; }
+  input[type=text], input[type=password], textarea {
+    width: 100%; font: inherit; color: #1f2328; background: #f6f8fa;
+    border: 1px solid #d0d7de; border-radius: 8px; padding: 9px 10px;
+  }
+  textarea { resize: vertical; min-height: 92px; }
+  input[type=text]:focus, input[type=password]:focus, textarea:focus { outline: 2px solid #0969da; outline-offset: -1px; background: #ffffff; }
+  button.send {
+    display: block; width: 100%; font: inherit; font-weight: 700; font-size: 17px;
+    color: #ffffff; background: #0969da; border: 0; border-radius: 10px;
+    padding: 13px 16px; cursor: pointer; margin-top: 4px;
+  }
+  button.send:disabled { opacity: 0.55; cursor: default; }
+  #status { min-height: 22px; margin-top: 10px; font-size: 14px; }
+  #status.ok { color: #1a7f37; font-weight: 700; }
+  #status.err { color: #cf222e; font-weight: 600; }
+  #status.info { color: #59636e; }
+  .foot { margin-top: 18px; font-size: 12.5px; color: #6e7781; }
+  #keyGate { max-width: 420px; margin: 40px auto 0; padding: 16px; border: 1px solid #d0d7de; border-radius: 12px; background: #f6f8fa; }
+  #keyGate h2 { margin: 0 0 6px; font-size: 16px; color: #1f2328; }
+  #keyGate p { margin: 0 0 10px; font-size: 13.5px; color: #59636e; }
+  #keyGate form { display: flex; flex-direction: column; gap: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div id="keyGate" hidden>
+    <h2>방 키가 필요합니다</h2>
+    <p>버드 전용 주소로 열어 주세요. 방 키를 넣으면 이 브라우저 안에서만 열립니다.</p>
+    <form id="keyForm" autocomplete="off">
+      <label for="keyInput">방 키</label>
+      <input type="password" id="keyInput" placeholder="방 키를 입력하세요" aria-label="방 키 입력">
+      <button type="submit" class="send" id="keyBtn">열기</button>
+    </form>
+    <div id="keyStatus" style="margin-top:8px;font-size:13.5px;color:#cf222e;"></div>
+  </div>
+
+  <div id="app">
+    <header>
+      <h1>듀엣톡</h1>
+      <div class="meta">
+        <span>rev <span id="rev">–</span> · 최근 갱신 <span id="revAt">–</span></span>
+        <button type="button" id="refreshBtn" class="link-btn" aria-label="새로고침">새로고침</button>
+      </div>
+    </header>
+
+    <section aria-label="최근 메시지">
+      <h2>최근 메시지 (<span id="msgCount">0</span>건)</h2>
+      <ul id="msgList" class="msgs"></ul>
+      <div id="emptyMsg" class="empty" hidden>아직 메시지가 없습니다.</div>
+    </section>
+
+    <form id="sendForm" autocomplete="off">
+      <label for="to">받는 사람</label>
+      <input type="text" id="to" name="to" value="전체" placeholder="받는 사람 (기본: 전체)" aria-label="받는 사람" enterkeyhint="next">
+      <label for="msg">메시지</label>
+      <textarea id="msg" name="text" rows="4" placeholder="메시지를 입력하세요" aria-label="메시지 입력창" required></textarea>
+      <button type="submit" id="sendBtn" class="send" aria-label="전송">전송</button>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+    <p class="foot">보내는 사람은 항상 버드로 기록됩니다.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://script.google.com/macros/s/AKfycbxnMFRjNzY2eEos3a2jOqUOgxCGxIW8wJyLxIlP9n-c6Ur7Tp6-x_mvE7m-AAB_fspD/exec';
+  var MAX_LIST = 20;
+  var TIMEOUT_MS = 15000;
+
+  var revEl = document.getElementById('rev');
+  var revAtEl = document.getElementById('revAt');
+  var msgListEl = document.getElementById('msgList');
+  var msgCountEl = document.getElementById('msgCount');
+  var emptyMsgEl = document.getElementById('emptyMsg');
+  var statusEl = document.getElementById('status');
+  var refreshBtn = document.getElementById('refreshBtn');
+  var form = document.getElementById('sendForm');
+  var toEl = document.getElementById('to');
+  var msgEl = document.getElementById('msg');
+  var sendBtn = document.getElementById('sendBtn');
+  var appEl = document.getElementById('app');
+  var gateEl = document.getElementById('keyGate');
+  var keyForm = document.getElementById('keyForm');
+  var keyInput = document.getElementById('keyInput');
+  var keyStatus = document.getElementById('keyStatus');
+
+  var ROOM = '';
+  var latestId = 0;
+  var sending = false;
+  var loading = false;
+
+  /* ---------- 방 키 읽기 (해시 우선, 쿼리는 해시로 옮겨 주소창에서 지운다) ---------- */
+
+  function hashParam(name) {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return '';
+    var parts = h.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      if (eq < 0) continue;
+      var k = parts[i].slice(0, eq);
+      if (k === name) {
+        try { return decodeURIComponent(parts[i].slice(eq + 1)); } catch (e) { return parts[i].slice(eq + 1); }
+      }
+    }
+    return '';
+  }
+
+  function queryParam(name) {
+    var q = (location.search || '').replace(/^\?/, '');
+    if (!q) return '';
+    var parts = q.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      if (eq < 0) continue;
+      var k = parts[i].slice(0, eq);
+      if (k === name) {
+        try { return decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, ' ')); } catch (e) { return parts[i].slice(eq + 1); }
+      }
+    }
+    return '';
+  }
+
+  var KEY_STORE = 'duetok_room_key';
+
+  function readRoom() {
+    var h = (hashParam('room') || hashParam('k') || '').trim();
+    if (h) return h;
+    var q = (queryParam('room') || queryParam('k') || '').trim();
+    if (q) {
+      try { history.replaceState(null, '', location.pathname + '#room=' + encodeURIComponent(q)); } catch (e) { /* 주소 정리 실패해도 동작 */ }
+      return q;
+    }
+    try {
+      var s = sessionStorage.getItem(KEY_STORE);
+      if (s) return String(s).trim();
+    } catch (e) { /* 저장소를 못 쓰면 빈 키로 처리 */ }
+    return '';
+  }
+
+  /* ---------- 공통 도우미 ---------- */
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text || '';
+    statusEl.className = kind || '';
+  }
+
+  function describeError(res) {
+    if (res && typeof res === 'object') {
+      if (res.message) return String(res.message);
+      if (res.error === 'unauthorized') return '방 키가 올바르지 않습니다.';
+      if (res.error) return String(res.error);
+    }
+    return '알 수 없는 오류가 났습니다.';
+  }
+
+  function fetchWithTimeout(url, options) {
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS);
+    var opt = {};
+    for (var k in options) { if (Object.prototype.hasOwnProperty.call(options, k)) opt[k] = options[k]; }
+    opt.signal = ctrl.signal;
+    return fetch(url, opt).then(function (res) { clearTimeout(timer); return res; }, function (err) { clearTimeout(timer); throw err; });
+  }
+
+  function parseJsonText(text) {
+    try { return JSON.parse(text); } catch (e) { throw new Error('응답을 읽지 못했습니다.'); }
+  }
+
+  function apiGet(action, extraQuery) {
+    var url = API + '?room=' + encodeURIComponent(ROOM) + '&action=' + encodeURIComponent(action) + (extraQuery || '');
+    return fetchWithTimeout(url, { method: 'GET', redirect: 'follow', cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('통신 오류 (HTTP ' + res.status + ')');
+        return res.text();
+      })
+      .then(parseJsonText);
+  }
+
+  /* ---------- 목록 그리기 ---------- */
+
+  function clearChildren(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function renderMessages(all) {
+    var list = (all || []).slice().sort(function (a, b) { return Number(a.id) - Number(b.id); });
+    if (list.length > MAX_LIST) list = list.slice(list.length - MAX_LIST);
+
+    clearChildren(msgListEl);
+    list.forEach(function (m) {
+      var li = document.createElement('li');
+      li.className = 'msg';
+
+      var head = document.createElement('div');
+      head.className = 'msg-head';
+
+      var idEl = document.createElement('span');
+      idEl.className = 'msg-id';
+      idEl.textContent = '#' + String(m.id);
+
+      var whoEl = document.createElement('span');
+      whoEl.className = 'msg-who';
+      whoEl.textContent = String(m.who || '');
+
+      var toEl2 = document.createElement('span');
+      toEl2.className = 'msg-to';
+      toEl2.textContent = '→ ' + String(m.to || '전체');
+
+      var tsEl = document.createElement('span');
+      tsEl.className = 'msg-ts';
+      tsEl.textContent = String(m.ts || '');
+
+      head.appendChild(idEl);
+      head.appendChild(whoEl);
+      head.appendChild(toEl2);
+      head.appendChild(tsEl);
+
+      var body = document.createElement('div');
+      body.className = 'msg-text';
+      body.textContent = String(m.text || '');
+
+      li.appendChild(head);
+      li.appendChild(body);
+      msgListEl.appendChild(li);
+    });
+
+    msgCountEl.textContent = String(list.length);
+    emptyMsgEl.hidden = list.length > 0;
+
+    var maxId = 0;
+    (all || []).forEach(function (m) {
+      var n = Number(m.id);
+      if (isFinite(n) && n > maxId) maxId = n;
+    });
+    if (maxId > latestId) latestId = maxId;
+  }
+
+  function setRev(rev, at) {
+    if (rev !== undefined && rev !== null) revEl.textContent = String(rev);
+    if (at) revAtEl.textContent = String(at);
+  }
+
+  /* ---------- 목록 불러오기 ---------- */
+
+  function loadList(opts) {
+    opts = opts || {};
+    if (loading) return Promise.resolve();
+    loading = true;
+    refreshBtn.disabled = true;
+    if (opts.silent !== true) setStatus('목록을 불러오는 중...', 'info');
+
+    return apiGet('meta')
+      .then(function (meta) {
+        if (!meta || !meta.ok) throw new Error(describeError(meta));
+        setRev(meta.rev, meta.updated_at);
+        return apiGet('msgs', '&since=0&limit=200');
+      })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error(describeError(d));
+        if (d.rev !== undefined && d.rev !== null) setRev(d.rev, null);
+        renderMessages(d.messages);
+        if (opts.silent !== true) setStatus('목록을 새로 불러왔습니다.', 'info');
+      })
+      .catch(function (err) {
+        if (opts.silent !== true) setStatus('불러오기 실패: ' + (err && err.message ? err.message : '네트워크 오류'), 'err');
+      })
+      .then(function () {
+        loading = false;
+        refreshBtn.disabled = false;
+      });
+  }
+
+  /* ---------- 보내기 ---------- */
+
+  function sendPost(text, to) {
+    var url = API + '?room=' + encodeURIComponent(ROOM);
+    var body = JSON.stringify({ action: 'send', who: '버드', to: to, type: 'message', status: '완료', text: text });
+    return fetchWithTimeout(url, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        if (!res.ok) throw new Error('통신 오류 (HTTP ' + res.status + ')');
+        return parseJsonText(t);
+      });
+    });
+  }
+
+  function sendGet(text, to) {
+    var url = API + '?room=' + encodeURIComponent(ROOM) + '&action=send&to=' + encodeURIComponent(to) + '&text=' + encodeURIComponent(text);
+    return fetchWithTimeout(url, { method: 'GET', redirect: 'follow', cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('통신 오류 (HTTP ' + res.status + ')');
+        return res.text();
+      })
+      .then(parseJsonText);
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  /* POST 응답을 못 읽었을 때: 방금 보낸 글이 실제로 저장됐는지 since 로 확인한다 */
+  function findLanded(sinceId, text, to, tries) {
+    var target = text.replace(/^\s+|\s+$/g, '');
+    var attempt = 0;
+
+    function once() {
+      attempt++;
+      return apiGet('msgs', '&since=' + encodeURIComponent(String(sinceId)) + '&limit=50')
+        .then(function (d) {
+          if (d && d.ok && d.messages) {
+            for (var i = 0; i < d.messages.length; i++) {
+              var m = d.messages[i];
+              if (String(m.who) === '버드' && String(m.text || '').replace(/^\s+|\s+$/g, '') === target && String(m.to || '전체') === to) {
+                return Number(m.id);
+              }
+            }
+          }
+          return null;
+        })
+        .catch(function () { return null; })
+        .then(function (found) {
+          if (found) return found;
+          if (attempt >= tries) return null;
+          return sleep(attempt === 1 ? 1000 : 1800).then(once);
+        });
+    }
+    return once();
+  }
+
+  function finishSend(id) {
+    setStatus('전송 완료 (#' + id + ')', 'ok');
+    msgEl.value = '';
+    loadList({ silent: true }).then(function () {
+      if (!statusEl.textContent) setStatus('전송 완료 (#' + id + ')', 'ok');
+    });
+  }
+
+  function endSend() {
+    sending = false;
+    sendBtn.disabled = false;
+    sendBtn.textContent = '전송';
+  }
+
+  function onSubmit(ev) {
+    ev.preventDefault();
+    if (sending) return;
+
+    var text = msgEl.value;
+    if (!text.replace(/\s+/g, '')) {
+      setStatus('메시지를 입력하세요.', 'err');
+      msgEl.focus();
+      return;
+    }
+    var to = (toEl.value || '').replace(/^\s+|\s+$/g, '') || '전체';
+
+    sending = true;
+    sendBtn.disabled = true;
+    sendBtn.textContent = '보내는 중...';
+    setStatus('보내는 중...', 'info');
+
+    var beforeId = latestId;
+
+    sendPost(text, to).then(function (res) {
+      if (res && res.ok && res.id !== undefined) {
+        finishSend(res.id);
+        return;
+      }
+      setStatus('전송 실패: ' + describeError(res), 'err');
+    }, function () {
+      /* POST 응답을 읽지 못함(네트워크·CORS·리다이렉트) → 실제 저장 여부부터 확인 */
+      return findLanded(beforeId, text, to, 3).then(function (found) {
+        if (found) {
+          finishSend(found);
+          return;
+        }
+        /* 저장되지 않았으면 GET 방식으로 한 번 더 보낸다 */
+        return sendGet(text, to).then(function (res2) {
+          if (res2 && res2.ok && res2.id !== undefined) {
+            finishSend(res2.id);
+            return;
+          }
+          setStatus('전송 실패: ' + describeError(res2), 'err');
+        }, function () {
+          return findLanded(beforeId, text, to, 3).then(function (found2) {
+            if (found2) finishSend(found2);
+            else setStatus('전송 실패: 네트워크 오류입니다. 잠시 후 다시 시도해 주세요.', 'err');
+          });
+        });
+      });
+    }).then(endSend, function () {
+      setStatus('전송 실패: 알 수 없는 오류가 났습니다.', 'err');
+      endSend();
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+
+  function start() {
+    appEl.hidden = false;
+    gateEl.hidden = true;
+    refreshBtn.addEventListener('click', function () { loadList({}); });
+    form.addEventListener('submit', onSubmit);
+    loadList({});
+  }
+
+  ROOM = readRoom();
+  if (!ROOM) {
+    appEl.hidden = true;
+    gateEl.hidden = false;
+    keyForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var k = (keyInput.value || '').replace(/^\s+|\s+$/g, '');
+      if (!k) { keyStatus.textContent = '방 키를 입력하세요.'; keyInput.focus(); return; }
+      keyInput.value = '';
+      keyStatus.textContent = '';
+      try { sessionStorage.setItem(KEY_STORE, k); } catch (e) { /* 저장 못 하면 아래에서 안내 */ }
+      ROOM = k;
+      start();
+    });
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>
